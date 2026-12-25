@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" stroke-width=".6" stroke-linejoin="round">
+    <polygon points="96,76 80,38 58,12 86,32 100,62" fill="#1b6491" stroke="#1b6491"/>
+    <polygon points="104,76 120,38 142,12 114,32 100,62" fill="#1b6491" stroke="#1b6491"/>
+    <polygon points="100,78 68,44 10,28 8,80 38,112" fill="#8cc6ea" stroke="#8cc6ea"/>
+    <polygon points="100,78 132,44 190,28 192,80 162,112" fill="#57ace0" stroke="#57ace0"/>
+    <polygon points="38,112 100,78 100,128" fill="#379cda" stroke="#379cda"/>
+    <polygon points="162,112 100,78 100,128" fill="#207ab2" stroke="#207ab2"/>
+    <polygon points="38,112 100,128 94,172 54,166" fill="#abd5f0" stroke="#abd5f0"/>
+    <polygon points="162,112 100,128 106,172 146,166" fill="#98ccec" stroke="#98ccec"/>
+    <polygon points="100,66 90,86 91,164 100,188" fill="#1b6491" stroke="#1b6491"/>
+    <polygon points="100,66 110,86 109,164 100,188" fill="#1b6491" stroke="#1b6491"/>
+    <polygon points="32,58 66,62 76,84 48,92" fill="#cae5f5" stroke="#cae5f5"/>
+    <polygon points="168,58 134,62 124,84 152,92" fill="#b7dbf2" stroke="#b7dbf2"/>
+    <polygon points="42,66 62,68 68,80 50,86" fill="#17141C" stroke="#17141C"/>
+    <polygon points="158,66 138,68 132,80 150,86" fill="#17141C" stroke="#17141C"/>
+    <polygon points="62,132 78,136 74,152 62,148" fill="#17141C" stroke="#17141C"/>
+    <polygon points="138,132 122,136 126,152 138,148" fill="#17141C" stroke="#17141C"/>
+</svg>

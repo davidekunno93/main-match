@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+/* The palette from the design system. See "Styling" in FRONTEND_CONVENTIONS.md for what each is for. */
+@theme {
+    --color-*: initial;
+
+    --color-stone: #bcb7ad;
+    --color-night: #26242a;
+    --color-felt: #3e2168;
+    --color-felt-lit: #6a3fb0;
+    --color-felt-press: #57319a;
+    --color-felt-lip: #341a5c;
+    --color-felt-deep: #1e0e36;
+    --color-felt-hollow: #24103f;
+    --color-felt-text: #c9b8e6;
+
+    --color-ink: #17141c;
+    --color-bone: #efe8d8;
+    --color-white: #ffffff;
+    --color-card: #cfc8b9;
+    --color-card-worn: #a39c8e;
+    --color-shade: #0f0d13;
+    --color-slab: #3a3740;
+    --color-slab-text: #b5afbc;
+
+    --color-brass: #d6ae57;
+    --color-host: #7cc4ff;
+    --color-ember: #b9301f;
+    --color-ember-lit: #ff7a64;
+    --color-ember-lip: #5e130b;
+
+    --font-sans: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+    --font-display: 'Grenze Gotisch Variable', 'Old English Text MT', serif;
+}
+
+@utility surface-day {
+    background: var(--color-stone) url('./assets/textures/day.jpg') 0 0 / 64rem;
+    color: var(--color-ink);
+}
+@utility surface-night {
+    background: var(--color-night) url('./assets/textures/night.jpg') 0 0 / 64rem;
+    color: var(--color-bone);
+}
+@utility surface-felt {
+    background: var(--color-felt) url('./assets/textures/felt.jpg') 0 0 / 40rem;
+    color: var(--color-bone);
+}
+
+@layer base {
+    /*
+     * Host pages are drawn at 1920 by 1080, where 1rem is 16px, and scale as one piece to fit any screen.
+     * Sizing everything in rem is what makes this work, so avoid px on host pages.
+     */
+    html:has([data-screen='host']) {
+        font-size: min(calc(100vw / 120), calc(100vh / 67.5));
+    }
+    body {
+        @apply font-sans font-medium surface-night;
+    }
+    button:not(:disabled) {
+        cursor: pointer;
+    }
+    :focus-visible {
+        outline: 4px solid var(--color-host);
+        outline-offset: 3px;
+    }
+}
+
+/* A mask landing in its seat. */
+.seat-land {
+    animation: seat-land 0.18s cubic-bezier(0.5, 0, 1, 1);
+}
+@keyframes seat-land {
+    from {
+        transform: translateY(-4.375rem);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .seat-land {
+        animation: none;
+    }
+}

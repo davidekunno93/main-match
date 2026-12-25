@@ -1,0 +1,32 @@
+{
+    "rules": {
+        "rooms": {
+            "$code": {
+                // The host can read and write its whole room. Anyone can open a code that is unused or a day old.
+                ".read": "auth != null && data.child('hostId').val() === auth.uid",
+                ".write": "auth != null && (data.child('hostId').val() === auth.uid ? (!newData.exists() || newData.child('hostId').val() === auth.uid) : ((!data.child('hostId').exists() || data.child('createdAt').val() < now - 86400000) && newData.child('hostId').val() === auth.uid && newData.child('createdAt').val() === now))",
+                "hostId": { ".read": "auth != null" },
+                "createdAt": { ".read": "auth != null" },
+                "public": { ".read": "auth != null" },
+                "hostConnections": { ".read": "auth != null" },
+                "private": {
+                    "$uid": { ".read": "auth != null && auth.uid === $uid" }
+                },
+                "presence": {
+                    "$uid": {
+                        ".write": "auth != null && auth.uid === $uid && (!newData.exists() || root.child('rooms').child($code).child('hostId').exists())"
+                    }
+                },
+                "events": {
+                    "$event": {
+                        ".write": "auth != null && !data.exists() && newData.child('deviceId').val() === auth.uid && root.child('rooms').child($code).child('hostId').exists()",
+                        ".validate": "newData.hasChildren(['deviceId', 'event'])",
+                        "deviceId": { ".validate": "newData.isString()" },
+                        "event": { ".validate": "newData.isString() && newData.val().length < 10000" },
+                        "$other": { ".validate": false }
+                    }
+                }
+            }
+        }
+    }
+}
