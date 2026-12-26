@@ -27,6 +27,8 @@ What is built, what is agreed and what comes next. How to build it is in [FRONTE
 - Games with too many **or too few** players are disabled.
 - The first player to join is the main player. They pick the game and control setup from their phone, and can hand over.
 - At most 8 players, each with their own animal mask.
+- Names are at least 2 letters.
+- Leaving or closing a room always asks first.
 
 ## Assumptions to confirm
 

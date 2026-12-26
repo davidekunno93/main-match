@@ -50,6 +50,12 @@ Lobby  ──everyone's in──▶  Select  ──pick──▶  Setup  ──s
 - The room holds 8 players, one per mask. In `setup`, the picked game's `maxPlayers` applies instead, so a latecomer can't overfill it.
 - Nobody new joins during `playing` or `results`, though a dropped player can always return to their seat. The player list and settings lock when the match starts.
 
+### Leaving
+
+- **Leaving a room always asks first.** On phones, `useConfirmLeave` covers both "Leave the table" and the back button. On the host, "Close room" asks too.
+- `addHomeBehindPlaylink` puts the home screen behind a scanned playlink, so back has somewhere to go and the question can be asked.
+- Browsers don't let a page ask reliably when a phone closes the tab. The seat is kept, as for any lost connection.
+
 ### Which games can be picked
 
 The player count decides which games can be picked, not the other way round:
@@ -98,6 +104,7 @@ src/
   assets/             Masks and surface textures
   components/         Shared UI: Button, PlayerMask, PlayerSeat, Clock and so on
   constants/          routes.ts (PATHS)
+  dialog/             DialogProvider, useDialog and ConfirmDialog
   games/
     types.ts          The game contract and defineGame()
     settings.ts       Setting field types and validation
@@ -279,7 +286,7 @@ There are no accounts. Firebase's anonymous sign-in silently gives each device a
 - Reusable components accept `className` and merge it last with `cn()`.
 - Pages orchestrate: they call the hooks and pass data down.
 - **Split by responsibility, not line count.** Around 250 lines, check whether a part has its own job. Leave a cohesive component whole.
-- **Dialogs:** none exist yet. When the first is needed, follow the RouteWise pattern: one `DialogProvider`, opened with `useDialog().openDialog(<XDialog />)`, not scattered `isOpen` state.
+- **Dialogs:** open them with `useDialog().openDialog(<XDialog />)`, not scattered `isOpen` state. For a yes-or-no question use `ConfirmDialog`, with buttons that name the action ("Leave", "Stay"). Both are in `src/dialog/`.
 - **shadcn/ui:** not installed. Add single components when a complex, accessible primitive is needed (dialog, menu, popover). Don't add another UI library.
 
 ## 7. State

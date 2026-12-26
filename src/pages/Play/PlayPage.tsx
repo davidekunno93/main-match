@@ -1,8 +1,8 @@
-import { Suspense, useState } from 'react';
+import { Suspense, useCallback, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import Message from '@/components/Message';
 import { getGame } from '@/games/registry';
-import { getRoomClosedReason } from '@/room/joinRules';
+import { canSeatsChange, getRoomClosedReason } from '@/room/joinRules';
 import { usePlayerRoom } from '@/room/usePlayerRoom';
 import EndGameButton from './EndGameButton';
 import HandOver from './HandOver';
@@ -13,6 +13,7 @@ import LeaderSetup from './LeaderSetup';
 import PhoneHeader from './PhoneHeader';
 import ReclaimSeat from './ReclaimSeat';
 import ResultView from './ResultView';
+import { useConfirmLeave } from './useConfirmLeave';
 import { useWakeLock } from './useWakeLock';
 import WaitingView from './WaitingView';
 
@@ -23,6 +24,22 @@ const PlayPage = () => {
     const { room, me, leader, privateState, isOnline, isHostOnline, send, dispatchGameAction } = usePlayerRoom(code);
     const [isHandingOver, setIsHandingOver] = useState(false);
     useWakeLock();
+
+    const getLeaveWarning = () => {
+        if (!me || !room) return "You haven't sat down yet. You can come back with the room code.";
+        if (!canSeatsChange(room)) return 'Your seat is kept for now. You can come back with the room code.';
+        return 'You give up your seat and your mask.';
+    };
+    const canJoin = room ? getRoomClosedReason(room) === null : false;
+    const isSeated = me !== undefined;
+    const askToLeave = useConfirmLeave({
+        isInRoom: isSeated || canJoin,
+        warning: getLeaveWarning(),
+        // During a match the host ignores this and keeps the seat.
+        onLeave: useCallback(() => {
+            if (isSeated) send({ type: 'leave' });
+        }, [isSeated, send]),
+    });
 
     if (room === undefined) return null;
     if (!room) return <Message title="No room here">Room {code} isn't open. Check the code on the TV.</Message>;
@@ -87,8 +104,7 @@ const PlayPage = () => {
             );
         }
 
-        const handleLeave = () => send({ type: 'leave' });
-        if (!isLeader) return leader && <WaitingView room={room} me={me} leader={leader} onLeave={handleLeave} />;
+        if (!isLeader) return leader && <WaitingView room={room} me={me} leader={leader} onLeave={askToLeave} />;
         if (isHandingOver) {
             return (
                 <HandOver
@@ -107,7 +123,7 @@ const PlayPage = () => {
                     room={room}
                     onStartChoosing={() => send({ type: 'startChoosing' })}
                     onHandOver={() => setIsHandingOver(true)}
-                    onLeave={handleLeave}
+                    onLeave={askToLeave}
                 />
             );
         }

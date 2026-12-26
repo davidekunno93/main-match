@@ -54,6 +54,10 @@
     html:has([data-screen='host']) {
         font-size: min(calc(100vw / 120), calc(100vh / 67.5));
     }
+    /* Dialogs keep one size for phones, so enlarge them to match. */
+    html:has([data-screen='host']) dialog {
+        zoom: 1.75;
+    }
     body {
         @apply font-sans font-medium surface-night;
     }

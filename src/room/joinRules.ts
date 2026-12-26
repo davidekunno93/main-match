@@ -4,6 +4,7 @@ import type { Player, PublicRoom } from './types';
 
 type JoinableRoom = Pick<PublicRoom, 'phase' | 'gameId' | 'players'>;
 
+export const MIN_NAME_LENGTH = 2;
 export const MAX_NAME_LENGTH = 10;
 
 export const cleanName = (name: string) => name.trim().replace(/\s+/g, ' ');
@@ -28,6 +29,7 @@ export const getJoinError = (room: JoinableRoom, rawName: string, maskId: MaskId
 
     const name = cleanName(rawName);
     if (!name) return 'Enter your name';
+    if (name.length < MIN_NAME_LENGTH) return `Use at least ${MIN_NAME_LENGTH} letters`;
     if (name.length > MAX_NAME_LENGTH) return `Use ${MAX_NAME_LENGTH} letters or fewer`;
     if (room.players.some((player) => player.name.toLowerCase() === name.toLowerCase())) {
         return 'That name is taken';

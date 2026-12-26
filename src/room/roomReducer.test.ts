@@ -39,7 +39,11 @@ fake.catalog.push({ id: 'unbuilt' }, ...fake.games);
 const run = (events: RoomEvent[], from: Room = createInitialRoom('BCDF')) =>
     events.reduce((room, event) => roomReducer(room, event, 0), from);
 /** Device "a" joins first and wears the first mask, "b" the second, and so on. */
-const join = (deviceId: string, name = deviceId, maskId = MASKS['abcdefgh'.indexOf(deviceId)]!.id): RoomEvent => ({
+const join = (
+    deviceId: string,
+    name = `${deviceId}${deviceId}`,
+    maskId = MASKS['abcdefgh'.indexOf(deviceId)]!.id,
+): RoomEvent => ({
     type: 'join',
     deviceId,
     name,
@@ -80,10 +84,12 @@ it('seats 8 players at most', () => {
     expect(run([join('i', 'late', 'owl')], full)).toBe(full);
 });
 
-it('rejects blank or duplicate names and taken or unknown masks', () => {
+it('rejects blank, one-letter or duplicate names and taken or unknown masks', () => {
     const room = run([join('a', 'Sam')]);
     expect(run([join('b', ' sam ')], room)).toBe(room);
     expect(run([join('b', '   ')], room)).toBe(room);
+    expect(run([join('b', ' J ')], room)).toBe(room);
+    expect(names(run([join('b', 'Jo')], room))).toEqual(['Sam', 'Jo']);
     expect(run([join('b', 'Jo', MASKS[0].id)], room)).toBe(room);
     expect(run([{ ...join('b', 'Jo'), maskId: 'dragon' } as unknown as RoomEvent], room)).toBe(room);
 });
@@ -144,10 +150,10 @@ it('only picks games that are built and fit the players', () => {
 });
 
 it('lets latecomers join until the match starts, up to the picked game’s limit', () => {
-    expect(names(run([join('c')], select))).toEqual(['a', 'b', 'c']);
+    expect(names(run([join('c')], select))).toEqual(['aa', 'bb', 'cc']);
     expect(run([join('c')], setup)).toBe(setup);
     const bigSetup = run([lead({ type: 'pickGame', gameId: 'big' })], select);
-    expect(names(run([join('c')], bigSetup))).toEqual(['a', 'b', 'c']);
+    expect(names(run([join('c')], bigSetup))).toEqual(['aa', 'bb', 'cc']);
 });
 
 it('checks the player count again on start', () => {
@@ -187,7 +193,7 @@ it('lets a new device claim an empty seat, but never an occupied one', () => {
     expect(run([claim], playing)).toBe(playing);
 
     const claimed = run([online('b'), claim], playing);
-    expect(claimed.players[0]).toMatchObject({ id: 'p1', name: 'a', deviceId: 'new-phone', isConnected: true });
+    expect(claimed.players[0]).toMatchObject({ id: 'p1', name: 'aa', deviceId: 'new-phone', isConnected: true });
     const won = run([{ type: 'playerAction', deviceId: 'new-phone', action: 'win' }], claimed);
     expect(won.scores).toEqual({ p1: 1 });
 });
