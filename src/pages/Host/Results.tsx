@@ -1,13 +1,14 @@
 import PlayerMask from '@/components/PlayerMask';
 import TokenCount from '@/components/TokenCount';
 import type { Room } from '@/room/types';
-import { getStandings } from '@/utils/scores';
+import { getDecidingTiebreak, getStandings } from '@/utils/scores';
 
 const BURST_POINTS =
     '150,0 171,71 225,20 208,92 280,75 229,129 300,150 229,171 280,225 208,208 225,280 171,229 150,300 129,229 75,280 92,208 20,225 71,171 0,150 71,129 20,75 92,92 75,20 129,71';
 
 const Results = ({ room }: { room: Room }) => {
-    const standings = getStandings(room.players, room.scores ?? {});
+    const standings = getStandings(room.players, room.scores ?? {}, room.tiebreaks);
+    const decidingTiebreak = getDecidingTiebreak(standings, room.tiebreaks);
     const winners = standings.filter(({ rank }) => rank === 1).map(({ player }) => player);
     const leader = room.players.find((player) => player.id === room.leaderId);
     // The brass burst is only ever for one player, so a tie doesn't get it.
@@ -34,6 +35,11 @@ const Results = ({ room }: { room: Room }) => {
                     <h1 className="font-display text-[10rem] leading-[0.85] font-extrabold">
                         {soleWinner ? `${soleWinner.name} wins` : 'Nobody blinked'}
                     </h1>
+                    {decidingTiebreak && (
+                        <p className="text-[2.5rem] leading-[1.1] font-bold">
+                            Level on points, ahead on {decidingTiebreak}
+                        </p>
+                    )}
                     {!soleWinner && (
                         <p className="text-[3.25rem] leading-[1.1] font-bold">It's a {winners.length}-way tie</p>
                     )}

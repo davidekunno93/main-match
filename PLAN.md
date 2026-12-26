@@ -7,8 +7,8 @@ What is built, what is agreed and what comes next. How to build it is in [FRONTE
 - **The whole flow:** join lobby, game selection, setup, play, results, and back to game selection
 - **The design system:** colours, textures, type, the 8 masks and the game cards, from the Claude Design project
 - **The main player's phone:** choosing games, settings, starting, ending, replaying, and "Change main player"
-- **Remove One**, the first real game (rules below)
-- **How to play**, a longer rules story on the TV that the main player starts and controls from their phone. Remove One has one
+- **Remove One** and **Same or Different** (rules below)
+- **How to play**, a longer rules story on the TV that the main player starts and controls from their phone. Both games have one
 - Games disabled when too many or too few players have joined
 - Firebase and single-browser transports, with security rules
 - Reconnecting, including on a different phone
@@ -40,6 +40,20 @@ What is built, what is agreed and what comes next. How to build it is in [FRONTE
 - Most points wins, tokens included. Ties are shared. The TV always shows who is in first place.
 - The main player can turn off "Show everyone's cards". The TV then hides which numbers each player has left and which is locked.
 - There is no time limit. If only players without a connection are left to choose, they are skipped after 15 seconds and sit out that round.
+
+## Same or Different
+
+1. Nine tiles appear on the TV and every phone. Each has a shape, a color and a background, with three possible values each.
+2. Everyone hunts at once for triplets: three tiles where each property is all the same or all different. The first to submit one scores 1 point. Tiles stay in play, so one can be in several triplets.
+3. A wrong triplet costs 1 point and a 3 second lockout. One that is already found costs nothing.
+4. Calling Complete says no triplets are left. If right, it scores 3 points and ends the round. If wrong, it costs 1 point and a lockout, and nobody can call it again until another triplet is found.
+5. A round also ends after 2 minutes. Most triplets wins a victory token, or two for a clean sweep: most triplets and the right Complete. Fewest mistakes, then who got there first, breaks a tie.
+6. A match is 3 to 10 rounds, 5 by default. The TV then adds each token to the points, worth 1 each. Ties go to most tokens, then most triplets, and are shared after that.
+
+- A board always has 2 to 6 triplets. Nobody is told how many, or how many are left.
+- The reveal lasts 10 seconds and can't be skipped.
+- "Color letters" marks shapes R, Y or B, for players who find the colors hard to tell apart.
+- The rules file asks for a rematch vote. The main player's "Play again" does that job instead, as in every game.
 
 ## Assumptions to confirm
 

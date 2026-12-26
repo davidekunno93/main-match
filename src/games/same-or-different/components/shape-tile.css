@@ -1,0 +1,20 @@
+/* The tiles' own colors, because the game is about telling them apart. Used nowhere else. */
+.shape-tile-red,
+.shape-tile-yellow,
+.shape-tile-blue {
+    --shape-tile-gray: #96939c;
+    --shape-tile-letter: var(--color-white);
+}
+.shape-tile-red {
+    --shape-tile-lit: #e0402b;
+    --shape-tile-shaded: #b52a1a;
+}
+.shape-tile-yellow {
+    --shape-tile-lit: #ffd43b;
+    --shape-tile-shaded: #eab30c;
+    --shape-tile-letter: var(--color-ink);
+}
+.shape-tile-blue {
+    --shape-tile-lit: #3f7df0;
+    --shape-tile-shaded: #2358c4;
+}

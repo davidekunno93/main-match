@@ -1,4 +1,5 @@
 import type { SettingValue } from '@/games/settings';
+import type { Tiebreak } from '@/games/types';
 import type { MaskId } from './masks';
 
 export type Player = {
@@ -39,6 +40,8 @@ export type Room = {
     scores: Record<string, number> | null;
     /** Victory tokens by player id. null outside the results phase, or if the game doesn't award them. */
     tokens: Record<string, number> | null;
+    /** Separates players who are level on points. null outside the results phase, or if the game shares its ties. */
+    tiebreaks: Tiebreak[] | null;
 };
 
 /** What every phone can see. */

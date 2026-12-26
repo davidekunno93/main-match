@@ -13,7 +13,7 @@ type ResultViewProps = {
 };
 
 const ResultView = ({ room, me, leader, onPlayAgain, onChooseAnother }: ResultViewProps) => {
-    const standings = getStandings(room.players, room.scores ?? {});
+    const standings = getStandings(room.players, room.scores ?? {}, room.tiebreaks);
     const mine = standings.find(({ player }) => player.id === me.id);
     const isTiedForFirst = standings.filter(({ rank }) => rank === 1).length > 1;
     if (!mine) return null;

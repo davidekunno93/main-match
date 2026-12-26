@@ -135,7 +135,7 @@ Never write `if (game.id === '...')` in the shell. Add a field to the contract i
 
 ## 4. Adding a game
 
-Use `games/remove-one/` as the example. It has stages, secrets and players who drop out.
+Use `games/remove-one/` as the example of a game with turns, secrets and players who drop out. `games/same-or-different/` is a real-time race, where everyone acts at once.
 
 ```
 games/<game-id>/
@@ -230,6 +230,8 @@ The full state stays on the host. Each game says what leaves it:
 
 - Store deadlines as timestamps (`endsAt`), not countdowns. Use `context.now` in logic, never `Date.now()`.
 - Only the **host view** runs timers. It dispatches an action when time is up, and `reduce` applies it.
+- If players can end a stage early, name the deadline in that action (`{ type: 'timeUp', endsAt }`) and ignore it when it doesn't match. A late timer then can't end the next stage. In the same way, a race's answers name their round.
+- `useSecondsLeft` counts down to a deadline, and `useStepsSince` shows things one after another. Both use this device's clock, so on a phone give them a time the phone set itself.
 - Give people time to read a result, and let them skip the wait: move on when the time is up, or as soon as every connected player says they are ready. Never wait for everyone's confirmation alone.
 - Phone clocks can be wrong, so show countdowns on the host screen.
 - Random choices belong in `createInitialState` or `reduce`, which run once per event on the host. Never in a view.
@@ -364,7 +366,7 @@ Each sets a texture and its text colour.
 | `slab`, `slab-text`             | On night: unselected choices and disabled buttons                          |
 | `card`, `card-worn`, `shade`    | Cards at rest, cards that can't be picked, shadows on night                |
 
-Mask colours are in the artwork, not the theme. Don't use them for anything else. A game that needs its own colour should first try to do without.
+Mask colours are in the artwork, not the theme. Don't use them for anything else. A game that needs its own colour should first try to do without. If telling colours apart is the game, as in Same or Different, define them in that game's CSS and offer a setting that doesn't rely on colour.
 
 ### Type
 
@@ -389,9 +391,10 @@ Mask colours are in the artwork, not the theme. Don't use them for anything else
 
 ### Shared pieces
 
-`Button`, `PlayerMask`, `PlayerSeat`, `MainPlayerTag`, `Clock`, `PlayingCard`, `VictoryToken`, `TokenCount`, `Keyhole` and `Triangle` are in `components/`. The design also has number tiles and chips. Build each when the first game needs it.
+`Button`, `PlayerMask`, `PlayerSeat`, `MainPlayerTag`, `Clock`, `PlayingCard`, `VictoryToken`, `TokenCount`, `NextRoundTimer`, `Keyhole` and `Triangle` are in `components/`. The design also has number tiles and chips. Build each when the first game needs it.
 
 - **Victory tokens:** `VictoryToken` turns over to show the winner's mask, for 80px and up. `TokenCount` is the small row for scores. A game that awards them returns them from `getTokens`, and the results screens show them. If they are worth points, `getScores` must include those. They are not chips, which can be bet away.
+- **Ties:** players level on points share the place, unless the game returns `getTiebreaks`. The results screen then says what decided it.
 - **Cards:** `PlayingCard` turns over by itself when `isFaceDown` changes. Pass `null` as its value while the number is secret.
 - **Buttons:** one primary per screen, at the thumb. `secondary` for the alternative, `danger` for what can't be undone. A disabled button says what is missing ("Pick a mask").
 - **Phones:** one decision at a time, with the player's own mask at the top left. The shell adds that header, so controllers don't.

@@ -17,7 +17,12 @@ const Clock = ({ secondsLeft, totalSeconds }: ClockProps) => {
             aria-label={`${secondsLeft} seconds left`}
             className={cn('flex items-center gap-10 px-10 py-6', isUrgent ? 'bg-ember text-white' : 'surface-night')}
         >
-            <span className="w-48 -translate-y-[0.12em] font-display text-[10.5rem] leading-[0.9] font-bold">
+            <span
+                className={cn(
+                    '-translate-y-[0.12em] font-display text-[10.5rem] leading-[0.9] font-bold',
+                    totalSeconds >= 100 ? 'w-60' : 'w-48',
+                )}
+            >
                 {secondsLeft}
             </span>
             <span aria-hidden className={cn('h-8 flex-1', isUrgent ? 'bg-ember-lip' : 'bg-shade')}>

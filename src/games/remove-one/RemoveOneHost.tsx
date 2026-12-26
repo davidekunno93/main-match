@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import NextRoundTimer from '@/components/NextRoundTimer';
 import PlayerSeat from '@/components/PlayerSeat';
 import TokenCount from '@/components/TokenCount';
 import { cn } from '@/utils/cn';
@@ -6,7 +7,6 @@ import type { HostViewProps } from '../types';
 import HandStrip from './components/HandStrip';
 import FirstPlace from './components/FirstPlace';
 import HostMessage from './components/HostMessage';
-import NextRoundTimer from './components/NextRoundTimer';
 import ShownCards from './components/ShownCards';
 import {
     getCancelledCards,

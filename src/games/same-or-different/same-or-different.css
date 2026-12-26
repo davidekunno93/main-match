@@ -1,0 +1,28 @@
+/* A clean sweep gets a bigger moment than one token turning over. */
+@media (prefers-reduced-motion: no-preference) {
+    .same-or-different-sweep {
+        animation: same-or-different-sweep 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+    }
+    .same-or-different-sweep + .same-or-different-sweep {
+        animation-delay: 0.25s;
+    }
+    .same-or-different-shake {
+        animation: same-or-different-shake 0.35s linear;
+    }
+}
+@keyframes same-or-different-sweep {
+    from {
+        transform: translateY(-20rem) scale(1.6) rotate(-30deg);
+        opacity: 0;
+    }
+}
+@keyframes same-or-different-shake {
+    20%,
+    60% {
+        transform: translateX(-6px);
+    }
+    40%,
+    80% {
+        transform: translateX(6px);
+    }
+}

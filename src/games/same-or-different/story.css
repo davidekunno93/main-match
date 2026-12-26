@@ -1,0 +1,24 @@
+/* Without animation each scene shows how it ends, which is what reduced motion gets. Set --delay on the element. */
+@media (prefers-reduced-motion: no-preference) {
+    .same-or-different-story-appear {
+        animation: same-or-different-story-appear 0.25s linear var(--delay) backwards;
+    }
+    .same-or-different-story-pop {
+        animation: same-or-different-story-pop 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) var(--delay) backwards;
+    }
+    /* The token's own turn waits until it has popped in. */
+    .same-or-different-story-pop .victory-token {
+        animation-delay: calc(var(--delay) + 600ms);
+    }
+}
+
+@keyframes same-or-different-story-appear {
+    from {
+        opacity: 0;
+    }
+}
+@keyframes same-or-different-story-pop {
+    from {
+        transform: scale(0);
+    }
+}

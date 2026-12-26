@@ -1,9 +1,10 @@
 import removeOne from './remove-one';
+import sameOrDifferent from './same-or-different';
 import upcomingGames from './upcoming';
 import type { CatalogEntry, RegisteredGame } from './types';
 
 /** Every playable game. Adding a game means adding it here, and removing its card from ./upcoming. */
-export const GAMES: RegisteredGame[] = [removeOne];
+export const GAMES: RegisteredGame[] = [removeOne, sameOrDifferent];
 
 /** Every card in game selection, in order. */
 export const CATALOG: CatalogEntry[] = [...GAMES, ...upcomingGames];

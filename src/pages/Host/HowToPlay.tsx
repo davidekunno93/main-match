@@ -8,14 +8,13 @@ type HowToPlayProps = {
     story: GameStory;
     /** Which scene is on. */
     index: number;
-    gameName: string;
     roomCode: string;
     /** Must be stable, or the scene's timer starts over. */
     onSceneEnd: (index: number) => void;
 };
 
 /** Plays a game's story like a video. The leader can move through it from their phone. */
-const HowToPlay = ({ story, index, gameName, roomCode, onSceneEnd }: HowToPlayProps) => {
+const HowToPlay = ({ story, index, roomCode, onSceneEnd }: HowToPlayProps) => {
     const scene = story.scenes[index];
     const seconds = scene?.seconds ?? 0;
 
@@ -28,7 +27,7 @@ const HowToPlay = ({ story, index, gameName, roomCode, onSceneEnd }: HowToPlayPr
 
     return (
         <>
-            <HostHeader title={`How to play ${gameName}`} roomCode={roomCode} />
+            <HostHeader title="How to play" roomCode={roomCode} />
             <div
                 aria-hidden
                 className="flex min-h-0 flex-[540] items-center justify-center overflow-hidden surface-felt shadow-[inset_0_0.5rem_0_var(--color-felt-deep)]"

@@ -34,6 +34,14 @@ export type ControllerViewProps<TSettings, TPublic, TPrivate, TAction> = {
     dispatch: (action: TAction) => void;
 };
 
+/** One way to separate players who are level on points. */
+export type Tiebreak = {
+    /** Completes "ahead on …", e.g. "victory tokens". */
+    label: string;
+    /** By player id. Highest wins. */
+    values: Record<string, number>;
+};
+
 export type StoryScene = {
     /** Unique within the story. */
     id: string;
@@ -82,6 +90,8 @@ export type GameDefinition<TSchema extends SettingsSchema, TState, TAction, TPub
     getScores: (state: TState) => Record<string, number>;
     /** Victory tokens by player id, for games that award them. Only for show: if they are worth points, include those in getScores. */
     getTokens?: (state: TState) => Record<string, number>;
+    /** Tried in order when points are level. Players still level after them share the place. Without it, all ties are shared. */
+    getTiebreaks?: (state: TState) => Tiebreak[];
 
     /** The part of the state every phone may see. Leave out roles, answers and anything else secret. */
     getPublicState: (state: TState) => TPublic;

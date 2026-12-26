@@ -45,7 +45,6 @@ const HostPage = () => {
                 <HowToPlay
                     story={game.story}
                     index={room.storyScene ?? 0}
-                    gameName={game.name}
                     roomCode={room.code}
                     onSceneEnd={handleSceneEnd}
                 />

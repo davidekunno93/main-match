@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useSecondsLeft } from '@/utils/useSecondsLeft';
 
 type NextRoundTimerProps = {
     endsAt: number;
@@ -6,16 +6,9 @@ type NextRoundTimerProps = {
     label: string;
 };
 
-const getSecondsLeft = (endsAt: number) => Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
-
 /** Plain, unlike Clock: nobody has to hurry here. */
 const NextRoundTimer = ({ endsAt, label }: NextRoundTimerProps) => {
-    const [seconds, setSeconds] = useState(() => getSecondsLeft(endsAt));
-
-    useEffect(() => {
-        const timer = setInterval(() => setSeconds(getSecondsLeft(endsAt)), 250);
-        return () => clearInterval(timer);
-    }, [endsAt]);
+    const seconds = useSecondsLeft(endsAt);
 
     return (
         <>

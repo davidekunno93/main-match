@@ -30,6 +30,7 @@ export const createInitialRoom = (code: string): Room => ({
     gameState: null,
     scores: null,
     tokens: null,
+    tiebreaks: null,
 });
 
 const getFreePlayerId = (players: Player[]) => {
@@ -63,7 +64,8 @@ const applyGameAction = (room: Room, action: unknown, senderId: string | null, n
     if (gameState === room.gameState) return room;
     if (!game.isOver(gameState)) return { ...room, gameState };
     const tokens = game.getTokens?.(gameState) ?? null;
-    return { ...room, gameState, phase: 'results', scores: game.getScores(gameState), tokens };
+    const tiebreaks = game.getTiebreaks?.(gameState) ?? null;
+    return { ...room, gameState, phase: 'results', scores: game.getScores(gameState), tokens, tiebreaks };
 };
 
 /** Every change to a room goes through here, on the host. Returns the same reference when nothing changed. */
@@ -146,7 +148,7 @@ export const roomReducer = (room: Room, event: RoomEvent, now: number): Room => 
         }
         case 'returnToSetup':
             if (phase !== 'playing' && phase !== 'results') return room;
-            return { ...room, phase: 'setup', gameState: null, scores: null, tokens: null };
+            return { ...room, phase: 'setup', gameState: null, scores: null, tokens: null, tiebreaks: null };
         case 'returnToSelect':
             if (phase !== 'setup' && phase !== 'results') return room;
             return {
@@ -158,6 +160,7 @@ export const roomReducer = (room: Room, event: RoomEvent, now: number): Room => 
                 gameState: null,
                 scores: null,
                 tokens: null,
+                tiebreaks: null,
             };
 
         case 'playerAction':
