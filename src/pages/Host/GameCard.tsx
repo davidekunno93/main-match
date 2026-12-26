@@ -1,5 +1,6 @@
 import type { CatalogEntry } from '@/games/types';
 import { cn } from '@/utils/cn';
+import { isLongName } from '@/utils/isLongName';
 
 type GameCardProps = {
     entry: CatalogEntry;
@@ -20,8 +21,21 @@ const GameCard = ({ entry, isHighlighted, unavailableReason }: GameCardProps) =>
         )}
     >
         <div className="flex h-full flex-col items-center justify-between rounded-md border-2 border-ink px-2 pt-5 pb-3.5 text-center">
-            <img src={entry.cardArt} alt="" className={cn('size-59', unavailableReason && 'opacity-55')} />
-            <h3 className="font-display text-[2.9375rem] leading-none font-bold whitespace-nowrap">{entry.name}</h3>
+            <img
+                src={entry.cardArt}
+                alt=""
+                className={cn(isLongName(entry.name) ? 'size-51' : 'size-59', unavailableReason && 'opacity-55')}
+            />
+            <h3
+                className={cn(
+                    'font-display font-bold',
+                    isLongName(entry.name)
+                        ? 'text-[2.625rem] leading-[0.92] text-balance'
+                        : 'text-[2.9375rem] leading-none whitespace-nowrap',
+                )}
+            >
+                {entry.name}
+            </h3>
             <p
                 className={cn(
                     'text-[1.75rem] leading-none font-semibold',

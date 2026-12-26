@@ -421,13 +421,14 @@ Mask colours are in the artwork, not the theme. Don't use them for anything else
 
 ## 11. Loading, errors and empty states
 
-| Situation                        | Pattern                                          |
-| -------------------------------- | ------------------------------------------------ |
-| Room still loading (`undefined`) | Render nothing; it is brief                      |
-| Room missing or closed (`null`)  | `Message` with a way back home                   |
-| Room full or already started     | `Message` with the reason from `joinRules.ts`    |
-| Invalid form input               | The disabled button says what to fix             |
-| Crash or unknown URL             | `ErrorPage`, through the router's `errorElement` |
+| Situation                            | Pattern                                          |
+| ------------------------------------ | ------------------------------------------------ |
+| Room still loading (`undefined`)     | Render nothing; it is brief                      |
+| Room missing or closed (`null`)      | `Message` with a way back home                   |
+| Room full or already started         | `Message` with the reason from `joinRules.ts`    |
+| Invalid form input                   | The disabled button says what to fix             |
+| Crash or unknown URL                 | `ErrorPage`, through the router's `errorElement` |
+| Phone runs an older copy than the TV | `OutdatedNotice`, with a Refresh button          |
 
 Write messages that say what happened and what to do next.
 

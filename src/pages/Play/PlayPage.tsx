@@ -1,7 +1,7 @@
 import { Suspense, useCallback, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import Message from '@/components/Message';
-import { getGame } from '@/games/registry';
+import { getCatalogEntry, getGame } from '@/games/registry';
 import { canSeatsChange, getRoomClosedReason } from '@/room/joinRules';
 import { usePlayerRoom } from '@/room/usePlayerRoom';
 import EndGameButton from './EndGameButton';
@@ -11,6 +11,7 @@ import LeaderLobby from './LeaderLobby';
 import LeaderSelect from './LeaderSelect';
 import LeaderSetup from './LeaderSetup';
 import LeaderStory from './LeaderStory';
+import OutdatedNotice from './OutdatedNotice';
 import PhoneHeader from './PhoneHeader';
 import ReclaimSeat from './ReclaimSeat';
 import ResultView from './ResultView';
@@ -46,6 +47,7 @@ const PlayPage = () => {
     if (!room) return <Message title="No room here">Room {code} isn't open. Check the code on the TV.</Message>;
 
     const game = getGame(room.gameId);
+    const isOutdated = !getCatalogEntry(room.highlightedGameId) || (room.gameId !== null && !game);
     const isLeader = me !== undefined && me.id === room.leaderId;
     const closedReason = getRoomClosedReason(room);
     const emptySeats = room.players.filter((player) => !player.isConnected);
@@ -74,6 +76,7 @@ const PlayPage = () => {
 
     const renderPlayer = () => {
         if (!me) return null;
+        if (isOutdated) return <OutdatedNotice />;
         if (room.phase === 'playing') {
             // The private state can land a moment after the room, so wait for both.
             if (!game || privateState === undefined) return null;

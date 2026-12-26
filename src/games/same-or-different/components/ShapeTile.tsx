@@ -51,7 +51,7 @@ const ShapeTile = ({ tile, position, hasLetter = false, ring = null, className }
             <rect x="6" y="6" width="88" height="88" fill="none" stroke={line} strokeWidth="1.5" />
             <path d={lit} fill="var(--shape-tile-lit)" />
             <path d={shaded} fill="var(--shape-tile-shaded)" />
-            <path d={outline} fill="none" stroke={line} strokeWidth="3" strokeLinejoin="round" />
+            <path d={outline} fill="none" stroke="var(--color-ink)" strokeWidth="2.5" strokeLinejoin="round" />
             {hasLetter && (
                 <text
                     x="50"

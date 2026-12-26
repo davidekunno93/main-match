@@ -3,8 +3,10 @@ import Triangle from '@/components/Triangle';
 import { CATALOG } from '@/games/registry';
 import { getUnavailableReason } from '@/room/joinRules';
 import type { PublicRoom } from '@/room/types';
+import { cn } from '@/utils/cn';
+import { isLongName } from '@/utils/isLongName';
 
-const ARROW_CLASS = 'grid h-24 place-items-center disabled:invisible';
+const ARROW_CLASS = 'grid h-24 touch-manipulation place-items-center disabled:invisible';
 
 type LeaderSelectProps = {
     room: PublicRoom;
@@ -23,7 +25,8 @@ const LeaderSelect = ({ room, onMove, onPick, onHandOver }: LeaderSelectProps) =
     return (
         <div className="flex flex-1 flex-col gap-4.5">
             <h1 className="font-display text-5xl leading-none font-bold">Choose the game</h1>
-            <div className="grid grid-cols-[3rem_minmax(0,1fr)_3rem] items-center gap-2.5">
+            {/* The arrows reach into the page margin, so the card keeps its width on narrow phones. */}
+            <div className="-mx-3 grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-1.5">
                 <button
                     type="button"
                     aria-label="Previous game"
@@ -37,9 +40,16 @@ const LeaderSelect = ({ room, onMove, onPick, onHandOver }: LeaderSelectProps) =
                     aria-live="polite"
                     className="h-76.5 rounded-xl bg-bone p-2.25 text-ink shadow-[0_6px_0_var(--color-shade)]"
                 >
-                    <div className="flex h-full flex-col items-center justify-between rounded border-2 border-ink px-1.5 pt-3.5 pb-3">
-                        <img src={entry.cardArt} alt="" className="size-44" />
-                        <h2 className="font-display text-[2.5rem] leading-none font-bold whitespace-nowrap">
+                    <div className="@container flex h-full flex-col items-center justify-between rounded border-2 border-ink px-1.5 pt-3.5 pb-3">
+                        <img src={entry.cardArt} alt="" className={isLongName(entry.name) ? 'size-38' : 'size-44'} />
+                        <h2
+                            className={cn(
+                                'text-center font-display font-bold',
+                                isLongName(entry.name)
+                                    ? 'max-w-[5.5em] text-[min(2.125rem,22cqw)] leading-[0.92] text-balance'
+                                    : 'text-[min(2.5rem,19cqw)] leading-none whitespace-nowrap',
+                            )}
+                        >
                             {entry.name}
                         </h2>
                         <p className="text-lg leading-none font-semibold">
