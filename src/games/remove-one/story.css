@@ -1,0 +1,186 @@
+/* Without animation each scene shows how it ends, which is what reduced motion gets. Set --delay on the element or a parent. */
+.remove-one-story-turn-out,
+.remove-one-story-discard,
+.remove-one-story-consider-removed-ring {
+    opacity: 0;
+}
+.remove-one-story-raise,
+.remove-one-story-consider-played {
+    transform: translateY(-0.12em);
+}
+.remove-one-story-dim {
+    opacity: 0.4;
+}
+.remove-one-story-turn-in,
+.remove-one-story-turn-out,
+.remove-one-story-deal {
+    display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .remove-one-story-deal {
+        animation: remove-one-story-deal 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) var(--delay) backwards;
+    }
+    .remove-one-story-turn-out {
+        animation: remove-one-story-turn-out 0.2s ease-in var(--delay) backwards;
+    }
+    .remove-one-story-turn-in {
+        animation: remove-one-story-turn-in 0.25s ease-out calc(var(--delay) + 200ms) backwards;
+    }
+    .remove-one-story-raise {
+        animation: remove-one-story-settle 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) var(--delay) backwards;
+    }
+    .remove-one-story-appear {
+        animation: remove-one-story-appear 0.25s linear var(--delay) backwards;
+    }
+    .remove-one-story-dim {
+        animation: remove-one-story-undimmed 0.5s linear var(--delay) backwards;
+    }
+    .remove-one-story-strike {
+        animation: remove-one-story-strike 0.3s ease-in var(--delay) backwards;
+    }
+    .remove-one-story-pop {
+        animation: remove-one-story-pop 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) var(--delay) backwards;
+    }
+    /* The token's own turn waits until it has popped in. */
+    .remove-one-story-pop .victory-token {
+        animation-delay: calc(var(--delay) + 600ms);
+    }
+    .remove-one-story-discard {
+        animation: remove-one-story-discard 0.8s cubic-bezier(0.5, 0, 0.9, 0.5) var(--delay) backwards;
+    }
+    .remove-one-story-climb {
+        animation: remove-one-story-climb 1.2s cubic-bezier(0.2, 0.9, 0.3, 1) var(--delay) backwards;
+    }
+    .remove-one-story-consider-played {
+        animation: remove-one-story-consider-played 3s ease-in-out 3.7s backwards;
+    }
+    .remove-one-story-consider-played-ring {
+        animation: remove-one-story-consider-played-ring 3s linear 3.7s backwards;
+    }
+    .remove-one-story-consider-removed {
+        animation: remove-one-story-consider-removed 3s ease-in-out 3.7s backwards;
+    }
+    .remove-one-story-consider-removed-ring {
+        animation: remove-one-story-consider-removed-ring 3s linear 3.7s backwards;
+    }
+}
+
+@keyframes remove-one-story-deal {
+    from {
+        opacity: 0;
+        transform: translateY(-14rem) rotate(-14deg);
+    }
+}
+@keyframes remove-one-story-turn-out {
+    from {
+        opacity: 1;
+        transform: none;
+    }
+    99% {
+        opacity: 1;
+        transform: scaleX(0);
+    }
+    to {
+        opacity: 0;
+        transform: scaleX(0);
+    }
+}
+@keyframes remove-one-story-turn-in {
+    from {
+        transform: scaleX(0);
+    }
+}
+@keyframes remove-one-story-settle {
+    from {
+        transform: none;
+    }
+}
+@keyframes remove-one-story-appear {
+    from {
+        opacity: 0;
+    }
+}
+@keyframes remove-one-story-undimmed {
+    from {
+        opacity: 1;
+    }
+}
+@keyframes remove-one-story-strike {
+    from {
+        opacity: 0;
+        transform: scale(1.5);
+    }
+}
+@keyframes remove-one-story-pop {
+    from {
+        transform: scale(0);
+    }
+}
+@keyframes remove-one-story-discard {
+    from {
+        opacity: 1;
+        transform: none;
+    }
+    80% {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-26rem) rotate(24deg);
+    }
+}
+@keyframes remove-one-story-climb {
+    from {
+        transform: translateY(100%);
+    }
+}
+/* Weighs up one card, then the other, then settles on the first. */
+@keyframes remove-one-story-consider-played {
+    0%,
+    30%,
+    75% {
+        transform: none;
+    }
+    8%,
+    24%,
+    85% {
+        transform: translateY(-0.12em);
+    }
+}
+@keyframes remove-one-story-consider-played-ring {
+    0%,
+    26%,
+    76% {
+        opacity: 0;
+    }
+    8%,
+    22%,
+    84% {
+        opacity: 1;
+    }
+}
+@keyframes remove-one-story-consider-removed {
+    0%,
+    32%,
+    70%,
+    100% {
+        transform: none;
+    }
+    42%,
+    62% {
+        transform: translateY(-0.12em);
+    }
+}
+@keyframes remove-one-story-consider-removed-ring {
+    0%,
+    34%,
+    68%,
+    100% {
+        opacity: 0;
+    }
+    42%,
+    62% {
+        opacity: 1;
+    }
+}

@@ -7,7 +7,8 @@ What is built, what is agreed and what comes next. How to build it is in [FRONTE
 - **The whole flow:** join lobby, game selection, setup, play, results, and back to game selection
 - **The design system:** colours, textures, type, the 8 masks and the game cards, from the Claude Design project
 - **The main player's phone:** choosing games, settings, starting, ending, replaying, and "Change main player"
-- **Tap Race**, a sample game with a CSS rules animation
+- **Remove One**, the first real game (rules below)
+- **How to play**, a longer rules story on the TV that the main player starts and controls from their phone. Remove One has one
 - Games disabled when too many or too few players have joined
 - Firebase and single-browser transports, with security rules
 - Reconnecting, including on a different phone
@@ -17,8 +18,7 @@ What is built, what is agreed and what comes next. How to build it is in [FRONTE
 
 1. Create the Firebase project (steps in `README.md`) and test with real phones and a real TV.
 2. Choose where to host the site. It needs https, which also lets phones stay awake.
-3. Build the first real game. Strike Out, Number Wall, Two Faced, House Card and Three Doors show as "Coming soon" until then. Each still needs its full rules: rounds, scoring, ties and time limits.
-4. Delete `tap-race` once a real game replaces it as the sample.
+3. Build the next game. Strike Out, Number Wall, House Card and Three Doors show as "Coming soon" until then. Each still needs its full rules: rounds, scoring, ties and time limits.
 
 ## Decided
 
@@ -30,6 +30,17 @@ What is built, what is agreed and what comes next. How to build it is in [FRONTE
 - Names are at least 2 letters.
 - Leaving or closing a room always asks first.
 
+## Remove One
+
+1. Everyone holds the numbers 1 to 8 and secretly shows two. The pairs land face down, then all turn over together after 1 second and stay up for 3.
+2. Everyone secretly removes one and plays the other. The lowest number nobody else plays wins, and scores its own value plus one victory token, which is worth 1 more point. The result shows for 8 seconds, or until everyone taps Ready.
+3. The played card is used up. The removed one returns to the hand, but can't be shown in the next round.
+4. A match is 6, 12 or 18 rounds. A hand lasts 6, so everyone is dealt a new one after that. Points and tokens carry over.
+
+- Most points wins, tokens included. Ties are shared. The TV always shows who is in first place.
+- The main player can turn off "Show everyone's cards". The TV then hides which numbers each player has left and which is locked.
+- There is no time limit. If only players without a connection are left to choose, they are skipped after 15 seconds and sit out that round.
+
 ## Assumptions to confirm
 
 - If the main player drops out, the next player takes over after 10 seconds.
@@ -37,11 +48,12 @@ What is built, what is agreed and what comes next. How to build it is in [FRONTE
 - Players keep their mask until they leave the room.
 - People who arrive mid-game wait until it ends.
 - Names are at most 10 letters, as in the design.
+- Victory tokens belong to one match and don't carry over to the next.
 - Room codes avoid C, J, L, Q and X, which are hard to tell apart in the display font.
 
 ## Not designed yet
 
-Setup, results and the waiting screens follow the design system, but have no design of their own. Neither do playing Tap Race and getting back into a seat.
+Setup, How to play, results and the waiting screens follow the design system, but have no design of their own. Neither does getting back into a seat.
 
 ## Later: bots
 

@@ -1,4 +1,5 @@
 import PlayerMask from '@/components/PlayerMask';
+import TokenCount from '@/components/TokenCount';
 import type { Room } from '@/room/types';
 import { getStandings } from '@/utils/scores';
 
@@ -47,6 +48,13 @@ const Results = ({ room }: { room: Room }) => {
                                 <span className="w-10 font-display text-5xl font-bold">{rank}</span>
                                 <PlayerMask isDecorative maskId={player.maskId} className="size-20" />
                                 <span className="flex-1">{player.name}</span>
+                                {room.tokens && (
+                                    <TokenCount
+                                        count={room.tokens[player.id] ?? 0}
+                                        maxShown={5}
+                                        className="text-[3.375rem]"
+                                    />
+                                )}
                                 <span className="font-display text-6xl font-bold text-brass">{score}</span>
                             </li>
                         ))}

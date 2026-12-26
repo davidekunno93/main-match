@@ -44,7 +44,12 @@ export const formatSetting = (field: SettingField, value: SettingValue) => {
 export const isValidSetting = (field: SettingField, value: SettingValue) => {
     switch (field.type) {
         case 'number':
-            return typeof value === 'number' && value >= field.min && value <= field.max;
+            return (
+                typeof value === 'number' &&
+                value >= field.min &&
+                value <= field.max &&
+                (value - field.min) % field.step === 0
+            );
         case 'toggle':
             return typeof value === 'boolean';
         case 'select':

@@ -34,6 +34,24 @@ export type ControllerViewProps<TSettings, TPublic, TPrivate, TAction> = {
     dispatch: (action: TAction) => void;
 };
 
+export type StoryScene = {
+    /** Unique within the story. */
+    id: string;
+    /** One or two short sentences. Shown under the scene, and on the leader's phone. */
+    text: string;
+    /** How long the scene stays up. Leave time to read the text and see the animation finish. */
+    seconds: number;
+};
+
+export type StoryViewProps = { sceneId: string };
+
+/** The rules told scene by scene, like a short video. The shell plays it on the TV when the leader asks. */
+export type GameStory = {
+    scenes: StoryScene[];
+    /** Draws one scene, and is mounted afresh for each. CSS only, and lazy(). */
+    View: ComponentType<StoryViewProps>;
+};
+
 export type GameDefinition<TSchema extends SettingsSchema, TState, TAction, TPublic, TPrivate> = {
     /** Matches the folder name. Stored in rooms, so don't rename it casually. */
     id: string;
@@ -46,6 +64,8 @@ export type GameDefinition<TSchema extends SettingsSchema, TState, TAction, TPub
     cardArt: string;
     /** Animated rules for the setup screen. CSS only, and lazy(). See the conventions. */
     RulesView: ComponentType;
+    /** The longer explanation, for games that need one. */
+    story?: GameStory;
     minPlayers: number;
     /** At most 8, which is how many masks there are. */
     maxPlayers: number;
@@ -60,6 +80,8 @@ export type GameDefinition<TSchema extends SettingsSchema, TState, TAction, TPub
     isOver: (state: TState) => boolean;
     /** Points by player id. Highest wins. */
     getScores: (state: TState) => Record<string, number>;
+    /** Victory tokens by player id, for games that award them. Only for show: if they are worth points, include those in getScores. */
+    getTokens?: (state: TState) => Record<string, number>;
 
     /** The part of the state every phone may see. Leave out roles, answers and anything else secret. */
     getPublicState: (state: TState) => TPublic;

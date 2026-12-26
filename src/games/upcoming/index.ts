@@ -3,7 +3,6 @@ import houseCard from './house-card.svg';
 import numberWall from './number-wall.svg';
 import strikeOut from './strike-out.svg';
 import threeDoors from './three-doors.svg';
-import twoFaced from './two-faced.svg';
 
 /**
  * Games with a card but no gameplay yet. They show as "Coming soon" and can't be picked.
@@ -25,14 +24,6 @@ const upcomingGames: CatalogEntry[] = [
         cardArt: numberWall,
         howToPlay:
             'The wall fills with numbers and a target appears. Find three in a row that make it, and call it before anyone else does.',
-    },
-    {
-        id: 'two-faced',
-        name: 'Two Faced',
-        category: 'Reading people',
-        cardArt: twoFaced,
-        howToPlay:
-            'Play two cards where the whole table can see them. Then take one back, and hope nobody guessed which.',
     },
     {
         id: 'house-card',

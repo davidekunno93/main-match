@@ -1,5 +1,6 @@
 import Button from '@/components/Button';
 import PlayerMask from '@/components/PlayerMask';
+import TokenCount from '@/components/TokenCount';
 import type { Player, PublicRoom } from '@/room/types';
 import { getStandings } from '@/utils/scores';
 
@@ -30,6 +31,7 @@ const ResultView = ({ room, me, leader, onPlayAgain, onChooseAnother }: ResultVi
                 <p className="text-[1.375rem]">
                     You scored <strong className="font-bold text-brass">{mine.score}</strong>
                 </p>
+                {room.tokens && <TokenCount count={room.tokens[me.id] ?? 0} maxShown={6} className="text-[2.75rem]" />}
                 {leader && leader.id !== me.id && (
                     <p className="text-[1.375rem] text-host">{leader.name} picks what's next.</p>
                 )}

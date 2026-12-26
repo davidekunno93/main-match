@@ -101,7 +101,7 @@ The host screen has only two controls, both hidden until pointed at: **Remove** 
 
 ```
 src/
-  assets/             Masks and surface textures
+  assets/             Masks, victory tokens and surface textures
   components/         Shared UI: Button, PlayerMask, PlayerSeat, Clock and so on
   constants/          routes.ts (PATHS)
   dialog/             DialogProvider, useDialog and ConfirmDialog
@@ -135,7 +135,7 @@ Never write `if (game.id === '...')` in the shell. Add a field to the contract i
 
 ## 4. Adding a game
 
-Copy `games/tap-race/`, the reference example.
+Use `games/remove-one/` as the example. It has stages, secrets and players who drop out.
 
 ```
 games/<game-id>/
@@ -145,6 +145,7 @@ games/<game-id>/
   <Name>Host.tsx           Big screen view
   <Name>Controller.tsx     Phone view
   <Name>Rules.tsx          CSS animation of the rules, with its .css file
+  <Name>Story.tsx          Optional longer explanation, with story.ts (scenes and text) and story.css
   card.svg                 Picture on the game card
   components/              Only if the views need splitting
 ```
@@ -184,7 +185,18 @@ Each game has a short animation that shows how to play on the setup screen.
 - Animate `transform` and `opacity` only, so it stays smooth on weak TV browsers.
 - With `prefers-reduced-motion`, show a still frame that makes sense alone.
 - It supports `howToPlay` and never replaces it. The text carries the rules for anyone who can't see the animation, so mark the animation `aria-hidden`.
-- Name keyframes with the game id (`tap-race-thumb`), because keyframe names are global.
+- Name keyframes with the game id (`remove-one-deal`), because keyframe names are global.
+
+### Story
+
+A game can also have a `story`: its rules told scene by scene, like a short video. The leader starts it from the setup screen, and the TV returns to setup when it ends.
+
+- The game supplies a list of scenes (`id`, `text`, `seconds`) and one lazy view that draws the scene it is given. The shell does the rest: captions, timing, progress, and Next, Back and Close on the leader's phone.
+- Follow one example round from start to finish with the same characters and numbers. Each scene starts where the last one ended.
+- One idea per scene, in one or two short sentences. Allow at least a second for every three words **[Test]**.
+- **Draw each scene as it ends,** and animate towards that with `backwards` keyframes. Reduced motion then gets a sensible still picture for free.
+- The rules for the short animation apply here too: CSS only, `transform` and `opacity` only, keyframes named after the game.
+- When a rule changes, update the story with it.
 
 ### State and actions
 
@@ -207,22 +219,25 @@ The full state stays on the host. Each game says what leaves it:
 
 - Build the public state by **picking the safe fields**, not by deleting secret ones. A field added later then stays private by default.
 - Hiding something in the UI doesn't make it secret. If it is in the public state, a player can find it.
-- The host view gets the full state but is a shared screen, so never show a secret there before the reveal.
+- The host view gets the full state but is a shared screen, so never show a secret there before the reveal. Drawing it from `getPublicState(state)` makes that hard to get wrong.
 - **Test it:** assert that the public state doesn't contain the secret.
 - On the phone, keep secrets covered until the player presses and holds, and cover them again on release. Tell players to shield their screen.
+- If a setting hides something, leave it out of the public state too, as `showHands` does in Remove One. The owner's phone gets it privately.
+- Phones get a result before the TV has finished showing it, so delay the verdict and new score on the phone to match.
 - Don't leak through side effects either: a different layout, colour or vibration for one role can give it away across the table.
 
 ### Time and randomness
 
 - Store deadlines as timestamps (`endsAt`), not countdowns. Use `context.now` in logic, never `Date.now()`.
 - Only the **host view** runs timers. It dispatches an action when time is up, and `reduce` applies it.
+- Give people time to read a result, and let them skip the wait: move on when the time is up, or as soon as every connected player says they are ready. Never wait for everyone's confirmation alone.
 - Phone clocks can be wrong, so show countdowns on the host screen.
 - Random choices belong in `createInitialState` or `reduce`, which run once per event on the host. Never in a view.
 
 ### Players who drop out
 
 - A seat is held for the whole match, so `players` never changes length. `isConnected` shows who is there.
-- **No stage may wait forever on one player.** Give every stage a deadline, and move on when it passes.
+- **No stage may wait forever on a player who has gone.** Give the stage a deadline, or, if the rules have no time limit, let the host skip disconnected players after a short grace period (`skipAway` in Remove One).
 - When checking whether everyone has acted, skip players with `isConnected: false`.
 - A returning phone gets the current state and nothing else, so controllers must render correctly from props alone. Expect a half-typed answer to be lost.
 
@@ -309,8 +324,8 @@ There are no accounts. Firebase's anonymous sign-in silently gives each device a
 | --------------------------- | -------------------------- | ---------------------- |
 | Component and its file      | PascalCase                 | `PlayerSeat.tsx`       |
 | Route component             | `...Page`                  | `HostPage`             |
-| Game folder and id          | kebab-case                 | `tap-race`             |
-| Game views                  | `...Host`, `...Controller` | `TapRaceHost`          |
+| Game folder and id          | kebab-case                 | `remove-one`           |
+| Game views                  | `...Host`, `...Controller` | `RemoveOneHost`        |
 | Hook                        | `useX`                     | `useHostRoom`          |
 | Other files                 | camelCase                  | `joinRules.ts`         |
 | Handlers and callback props | `handleX`, `onX`           | `handlePick`, `onPick` |
@@ -374,8 +389,10 @@ Mask colours are in the artwork, not the theme. Don't use them for anything else
 
 ### Shared pieces
 
-`Button`, `PlayerMask`, `PlayerSeat`, `MainPlayerTag`, `Clock`, `Keyhole` and `Triangle` are in `components/`. The design also has playing cards, number tiles and chips. Build each when the first game needs it.
+`Button`, `PlayerMask`, `PlayerSeat`, `MainPlayerTag`, `Clock`, `PlayingCard`, `VictoryToken`, `TokenCount`, `Keyhole` and `Triangle` are in `components/`. The design also has number tiles and chips. Build each when the first game needs it.
 
+- **Victory tokens:** `VictoryToken` turns over to show the winner's mask, for 80px and up. `TokenCount` is the small row for scores. A game that awards them returns them from `getTokens`, and the results screens show them. If they are worth points, `getScores` must include those. They are not chips, which can be bet away.
+- **Cards:** `PlayingCard` turns over by itself when `isFaceDown` changes. Pass `null` as its value while the number is secret.
 - **Buttons:** one primary per screen, at the thumb. `secondary` for the alternative, `danger` for what can't be undone. A disabled button says what is missing ("Pick a mask").
 - **Phones:** one decision at a time, with the player's own mask at the top left. The shell adds that header, so controllers don't.
 

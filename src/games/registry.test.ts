@@ -28,6 +28,13 @@ describe.each(GAMES)('$name follows the game contract', (game) => {
         Object.values(game.settings).forEach((field) => expect(isValidSetting(field, field.default)).toBe(true));
     });
 
+    it('has a story that can be read in time', () => {
+        const scenes = game.story?.scenes ?? [];
+        expect(new Set(scenes.map((scene) => scene.id)).size).toBe(scenes.length);
+        // Three words a second is a comfortable pace from across a room.
+        scenes.forEach(({ text, seconds }) => expect(seconds).toBeGreaterThanOrEqual(text.split(' ').length / 3));
+    });
+
     it.each([game.minPlayers, game.maxPlayers])(
         'starts with %i players, and everything it shares is JSON-safe',
         (count) => {

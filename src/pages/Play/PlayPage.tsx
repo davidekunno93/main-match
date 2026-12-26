@@ -10,6 +10,7 @@ import JoinForm from './JoinForm';
 import LeaderLobby from './LeaderLobby';
 import LeaderSelect from './LeaderSelect';
 import LeaderSetup from './LeaderSetup';
+import LeaderStory from './LeaderStory';
 import PhoneHeader from './PhoneHeader';
 import ReclaimSeat from './ReclaimSeat';
 import ResultView from './ResultView';
@@ -137,12 +138,23 @@ const PlayPage = () => {
                 />
             );
         }
+        if (game?.story && room.storyScene !== null) {
+            return (
+                <LeaderStory
+                    scenes={game.story.scenes}
+                    index={room.storyScene}
+                    onMove={(step) => send({ type: 'moveStory', step })}
+                    onClose={() => send({ type: 'closeStory' })}
+                />
+            );
+        }
         return (
             game && (
                 <LeaderSetup
                     room={room}
                     game={game}
                     onChangeSetting={(key, value) => send({ type: 'changeSetting', key, value })}
+                    onShowStory={() => send({ type: 'openStory' })}
                     onStart={() => send({ type: 'startGame' })}
                     onBack={() => send({ type: 'returnToSelect' })}
                 />

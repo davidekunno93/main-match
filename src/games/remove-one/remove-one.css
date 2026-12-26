@@ -1,0 +1,23 @@
+/* Matches RESULT_DELAY_MS in RemoveOneHost. Kept with reduced motion, since it hides the result until the TV shows it. */
+.remove-one-verdict {
+    animation: remove-one-appear 0.2s 1.5s backwards;
+}
+@keyframes remove-one-appear {
+    from {
+        /* Also keeps its button from being pressed early. */
+        visibility: hidden;
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .remove-one-deal {
+        animation: remove-one-deal 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+}
+@keyframes remove-one-deal {
+    from {
+        opacity: 0;
+        transform: translateY(8rem) rotate(8deg);
+    }
+}

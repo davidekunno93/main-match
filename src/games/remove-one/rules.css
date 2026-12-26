@@ -1,0 +1,94 @@
+/* The still frame, shown with reduced motion, is the result: twos struck out, the three with its token. */
+.remove-one-rules-removed {
+    opacity: 0.2;
+}
+.remove-one-rules-winner {
+    transform: translateY(-14px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .remove-one-rules-removed {
+        animation: remove-one-rules-removed 7s ease-in-out infinite;
+    }
+    .remove-one-rules-strike {
+        animation: remove-one-rules-strike 7s linear infinite;
+    }
+    .remove-one-rules-winner {
+        animation: remove-one-rules-winner 7s ease-out infinite;
+    }
+    .remove-one-rules-result {
+        animation: remove-one-rules-result 7s linear infinite;
+    }
+    .remove-one-rules-token {
+        animation: remove-one-rules-token 7s cubic-bezier(0.3, 1.4, 0.5, 1) infinite;
+    }
+}
+
+@keyframes remove-one-rules-removed {
+    0%,
+    20% {
+        opacity: 1;
+        transform: none;
+    }
+    28%,
+    96% {
+        opacity: 0.2;
+        transform: translateY(18px);
+    }
+    100% {
+        opacity: 1;
+        transform: none;
+    }
+}
+@keyframes remove-one-rules-strike {
+    0%,
+    44% {
+        opacity: 0;
+    }
+    46%,
+    96% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+@keyframes remove-one-rules-winner {
+    0%,
+    60% {
+        transform: none;
+    }
+    64%,
+    96% {
+        transform: translateY(-14px);
+    }
+    100% {
+        transform: none;
+    }
+}
+@keyframes remove-one-rules-result {
+    0%,
+    60% {
+        opacity: 0;
+    }
+    62%,
+    96% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+@keyframes remove-one-rules-token {
+    0%,
+    66% {
+        transform: scale(0);
+    }
+    72%,
+    96% {
+        transform: none;
+    }
+    100% {
+        transform: scale(0);
+    }
+}

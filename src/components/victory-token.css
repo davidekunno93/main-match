@@ -1,0 +1,14 @@
+/* Rests on the winner's side, which is also what reduced motion shows. */
+.victory-token {
+    transform: rotateY(180deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .victory-token {
+        animation: victory-token-turn 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 0.5s backwards;
+    }
+}
+@keyframes victory-token-turn {
+    from {
+        transform: rotateY(0);
+    }
+}

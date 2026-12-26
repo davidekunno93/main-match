@@ -9,18 +9,24 @@ type LeaderSetupProps = {
     room: PublicRoom;
     game: RegisteredGame;
     onChangeSetting: (key: string, value: SettingValue) => void;
+    onShowStory: () => void;
     onStart: () => void;
     onBack: () => void;
 };
 
 /** The settings form is built from the game's schema, so games never write their own. */
-const LeaderSetup = ({ room, game, onChangeSetting, onStart, onBack }: LeaderSetupProps) => {
+const LeaderSetup = ({ room, game, onChangeSetting, onShowStory, onStart, onBack }: LeaderSetupProps) => {
     const unavailableReason = getUnavailableReason(room.players, game.id);
 
     return (
-        <div className="flex flex-1 flex-col gap-6">
+        <div className="flex flex-1 flex-col gap-5">
             <h1 className="font-display text-5xl leading-none font-bold">{game.name}</h1>
             <p className="text-xl leading-snug">{game.howToPlay}</p>
+            {game.story && (
+                <Button variant="secondary" onClick={onShowStory}>
+                    Show the rules on the TV
+                </Button>
+            )}
             {Object.entries(game.settings).map(([key, field]) => {
                 const labelId = `setting-${key}`;
                 return (

@@ -20,6 +20,7 @@ const makeGame = (id: string, maxPlayers: number) =>
         howToPlay: '',
         cardArt: '',
         RulesView: () => null,
+        story: { scenes: ['one', 'two'].map((scene) => ({ id: scene, text: scene, seconds: 1 })), View: () => null },
         minPlayers: 2,
         maxPlayers,
         settings: { target: { type: 'number', label: 'Target', default: 1, min: 1, max: 5, step: 1 } },
@@ -176,6 +177,24 @@ it('rejects invalid settings, and keeps valid ones when playing again', () => {
     expect(run([change(99)], setup)).toBe(setup);
     const replayed = run([change(4), lead({ type: 'startGame' }), lead({ type: 'returnToSetup' })], setup);
     expect(replayed.settings.target).toBe(4);
+});
+
+it('plays the story during setup, under the leader’s control', () => {
+    const open = lead({ type: 'openStory' });
+    const move = (step: 1 | -1) => lead({ type: 'moveStory', step });
+    const ended = (scene: number): RoomEvent => ({ type: 'storySceneEnded', scene });
+    const scene = (...events: RoomEvent[]) => run(events, setup).storyScene;
+
+    expect(run([lead({ type: 'openStory' }, 'b')], setup)).toBe(setup);
+    expect(run([open], playing)).toBe(playing);
+    expect(run([move(1), ended(0)], setup)).toBe(setup);
+    expect(scene(open)).toBe(0);
+    expect(scene(open, move(1), move(-1), move(-1))).toBe(0);
+    expect(scene(open, move(1), ended(0))).toBe(1);
+    expect(scene(open, ended(0), ended(1))).toBeNull();
+    expect(scene(open, move(1), move(1))).toBeNull();
+    expect(scene(open, lead({ type: 'closeStory' }))).toBeNull();
+    expect(scene(open, lead({ type: 'startGame' }))).toBeNull();
 });
 
 it('ignores actions from devices without a seat', () => {

@@ -1,0 +1,11 @@
+@media (prefers-reduced-motion: no-preference) {
+    .how-to-play-progress {
+        transform-origin: left;
+        animation: how-to-play-progress linear;
+    }
+}
+@keyframes how-to-play-progress {
+    from {
+        transform: scaleX(0);
+    }
+}

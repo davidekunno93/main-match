@@ -31,10 +31,14 @@ export type Room = {
     /** The picked game. null in the lobby and in game selection. */
     gameId: string | null;
     settings: Record<string, SettingValue>;
+    /** The scene of the game's story that is on the TV. null when it isn't playing. Only set during setup. */
+    storyScene: number | null;
     /** Owned by the current game. Only set while playing and in the results. */
     gameState: unknown;
     /** Points by player id. Only set in the results phase. */
     scores: Record<string, number> | null;
+    /** Victory tokens by player id. null outside the results phase, or if the game doesn't award them. */
+    tokens: Record<string, number> | null;
 };
 
 /** What every phone can see. */
@@ -55,6 +59,10 @@ export type LeaderEvent =
     | { type: 'moveHighlight'; step: 1 | -1 }
     | { type: 'pickGame'; gameId: string }
     | { type: 'changeSetting'; key: string; value: SettingValue }
+    | { type: 'openStory' }
+    /** Moving past the last scene closes the story. */
+    | { type: 'moveStory'; step: 1 | -1 }
+    | { type: 'closeStory' }
     | { type: 'startGame' }
     /** Makes someone else the leader. */
     | { type: 'handOver'; playerId: string }
@@ -69,6 +77,8 @@ export type PhoneEvent = PlayerEvent | LeaderEvent;
 export type HostEvent =
     | { type: 'removePlayer'; playerId: string }
     | { type: 'hostAction'; action: unknown }
+    /** Names the scene, so a timer that fires late can't skip the next one. */
+    | { type: 'storySceneEnded'; scene: number }
     | { type: 'presenceChanged'; deviceIds: string[] }
     /** The leader has been gone too long. */
     | { type: 'passLeadership' };

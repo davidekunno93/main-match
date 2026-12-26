@@ -31,7 +31,7 @@ const WaitingView = ({ room, me, leader, onLeave }: WaitingViewProps) => {
                 <h1 className="font-display text-6xl leading-[0.95] font-bold text-balance">{title}</h1>
                 {game && <p className="text-xl leading-snug">{game.howToPlay}</p>}
                 <p className="text-[1.375rem] leading-snug text-host">
-                    {isInLobby ? `${leader.name} picks the games. ` : ''}Look up at the TV.
+                    {isInLobby ? `${leader.name} will pick the game. ` : ''}Watch the main screen.
                 </p>
             </div>
             <Button variant="secondary" onClick={onLeave}>

@@ -9,6 +9,9 @@ const LEADER_EVENT_TYPES: string[] = [
     'moveHighlight',
     'pickGame',
     'changeSetting',
+    'openStory',
+    'moveStory',
+    'closeStory',
     'startGame',
     'handOver',
     'returnToSetup',
@@ -23,8 +26,10 @@ export const createInitialRoom = (code: string): Room => ({
     highlightedGameId: CATALOG[0]?.id ?? '',
     gameId: null,
     settings: {},
+    storyScene: null,
     gameState: null,
     scores: null,
+    tokens: null,
 });
 
 const getFreePlayerId = (players: Player[]) => {
@@ -44,6 +49,12 @@ const removePlayer = (room: Room, playerId: string | undefined): Room => {
     return { ...room, players, leaderId: room.leaderId === playerId ? getNextLeaderId(players) : room.leaderId };
 };
 
+const goToScene = (room: Room, scene: number): Room => {
+    const sceneCount = getGame(room.gameId)?.story?.scenes.length ?? 0;
+    if (room.phase !== 'setup' || scene < 0) return room;
+    return { ...room, storyScene: scene < sceneCount ? scene : null };
+};
+
 const applyGameAction = (room: Room, action: unknown, senderId: string | null, now: number): Room => {
     const game = getGame(room.gameId);
     if (!game || room.phase !== 'playing') return room;
@@ -51,7 +62,8 @@ const applyGameAction = (room: Room, action: unknown, senderId: string | null, n
     const gameState = game.reduce(room.gameState, action, { players, settings, senderId, now });
     if (gameState === room.gameState) return room;
     if (!game.isOver(gameState)) return { ...room, gameState };
-    return { ...room, gameState, phase: 'results', scores: game.getScores(gameState) };
+    const tokens = game.getTokens?.(gameState) ?? null;
+    return { ...room, gameState, phase: 'results', scores: game.getScores(gameState), tokens };
 };
 
 /** Every change to a room goes through here, on the host. Returns the same reference when nothing changed. */
@@ -116,19 +128,37 @@ export const roomReducer = (room: Room, event: RoomEvent, now: number): Room => 
             if (phase !== 'setup' || !field || !isValidSetting(field, event.value)) return room;
             return { ...room, settings: { ...room.settings, [event.key]: event.value } };
         }
+        case 'openStory':
+            return room.storyScene === null ? goToScene(room, 0) : room;
+        case 'moveStory':
+            if (room.storyScene === null || (event.step !== 1 && event.step !== -1)) return room;
+            return goToScene(room, room.storyScene + event.step);
+        case 'storySceneEnded':
+            return room.storyScene === event.scene ? goToScene(room, event.scene + 1) : room;
+        case 'closeStory':
+            return room.storyScene === null ? room : { ...room, storyScene: null };
         case 'startGame': {
             const game = getGame(room.gameId);
             // Checked again, because someone may have left since the game was picked.
             if (phase !== 'setup' || !game || getUnavailableReason(players, game.id)) return room;
             const gameState = game.createInitialState({ players, settings: room.settings, now });
-            return { ...room, phase: 'playing', gameState };
+            return { ...room, phase: 'playing', storyScene: null, gameState };
         }
         case 'returnToSetup':
             if (phase !== 'playing' && phase !== 'results') return room;
-            return { ...room, phase: 'setup', gameState: null, scores: null };
+            return { ...room, phase: 'setup', gameState: null, scores: null, tokens: null };
         case 'returnToSelect':
             if (phase !== 'setup' && phase !== 'results') return room;
-            return { ...room, phase: 'select', gameId: null, settings: {}, gameState: null, scores: null };
+            return {
+                ...room,
+                phase: 'select',
+                gameId: null,
+                settings: {},
+                storyScene: null,
+                gameState: null,
+                scores: null,
+                tokens: null,
+            };
 
         case 'playerAction':
             return sender ? applyGameAction(room, event.action, sender.id, now) : room;

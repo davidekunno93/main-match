@@ -50,10 +50,20 @@ export const createFirebaseTransport = (config: FirebaseOptions, useEmulator: bo
 
     const roomRef = (code: string) => ref(database, `rooms/${code}`);
 
-    /** Anonymous sign-in: invisible to players, but it lets the database rules tell devices apart. */
-    const getDeviceId = async () => {
-        await auth.authStateReady();
-        return (auth.currentUser ?? (await signInAnonymously(auth)).user).uid;
+    let signingIn: Promise<string> | undefined;
+    /**
+     * Anonymous sign-in: invisible to players, but it lets the database rules tell devices apart. Calls made
+     * together share one sign-in, or a new device would get two ids and be refused under the first.
+     */
+    const getDeviceId = () => {
+        const signIn = async () => {
+            await auth.authStateReady();
+            return (auth.currentUser ?? (await signInAnonymously(auth)).user).uid;
+        };
+        signingIn ??= signIn().finally(() => {
+            signingIn = undefined;
+        });
+        return signingIn;
     };
 
     /**

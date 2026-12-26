@@ -5,6 +5,17 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+const getGameImportLimits = (gamesFolder) => [
+    {
+        regex: '^@/(room/(?!types$)|pages|router)',
+        message: 'Games talk to the shell only through the props in games/types.ts.',
+    },
+    {
+        regex: `^(@/games|${gamesFolder})/(?!(types|settings)$)`,
+        message: 'Games must not import each other. Move shared pieces to src/components.',
+    },
+];
+
 export default defineConfig([
     globalIgnores(['dist']),
     eslint.configs.recommended,
@@ -46,25 +57,13 @@ export default defineConfig([
             ],
         },
     },
+    // Games know nothing about rooms, networking, pages or each other. Subfolders reach other games one level further up.
     {
-        // Games know nothing about rooms, networking, pages or each other.
-        files: ['src/games/*/**/*.{ts,tsx}'],
-        rules: {
-            'no-restricted-imports': [
-                'error',
-                {
-                    patterns: [
-                        {
-                            regex: '^@/(room/(?!types$)|pages|router)',
-                            message: 'Games talk to the shell only through the props in games/types.ts.',
-                        },
-                        {
-                            regex: '^(@/games|\\.\\.)/(?!(types|settings)$)',
-                            message: 'Games must not import each other. Move shared pieces to src/components.',
-                        },
-                    ],
-                },
-            ],
-        },
+        files: ['src/games/*/*.{ts,tsx}'],
+        rules: { 'no-restricted-imports': ['error', { patterns: getGameImportLimits('\\.\\.') }] },
+    },
+    {
+        files: ['src/games/*/*/**/*.{ts,tsx}'],
+        rules: { 'no-restricted-imports': ['error', { patterns: getGameImportLimits('\\.\\./\\.\\.') }] },
     },
 ]);
