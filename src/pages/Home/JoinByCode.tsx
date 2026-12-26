@@ -31,7 +31,7 @@ const JoinByCode = ({ onHost }: { onHost: () => void }) => {
                     />
                 </label>
                 <Button type="submit" disabled={!isComplete}>
-                    {isComplete ? 'Next' : 'Enter the code on the TV'}
+                    {isComplete ? 'Join Room' : 'Enter the code on the TV'}
                 </Button>
             </form>
             <Button variant="secondary" className="mt-auto" onClick={onHost}>

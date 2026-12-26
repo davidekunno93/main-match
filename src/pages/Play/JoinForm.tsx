@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import Button from '@/components/Button';
 import PlayerMask from '@/components/PlayerMask';
 import { getJoinError, MAX_NAME_LENGTH } from '@/room/joinRules';
-import { MASKS, type MaskId } from '@/room/masks';
+import { getMask, MASKS, type MaskId } from '@/room/masks';
 import type { PublicRoom } from '@/room/types';
 import { cn } from '@/utils/cn';
 
@@ -83,6 +83,9 @@ const JoinForm = ({ room, onJoin }: JoinFormProps) => {
                             </button>
                         );
                     })}
+                </div>
+                <div className="mt-2 flex h-21 w-full items-center justify-center">
+                    <p className="text-4xl font-bold">{maskId && getMask(maskId).name}</p>
                 </div>
             </fieldset>
             <div className="mt-auto flex flex-col gap-3">

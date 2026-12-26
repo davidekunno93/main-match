@@ -362,6 +362,7 @@ Mask colours are in the artwork, not the theme. Don't use them for anything else
 - **Stone is cut square. Only things a hand would pick up, cards and chips, have rounded corners.**
 - Depth is a hard lip straight down (`0 8px 0`), never a blurred shadow or a gradient.
 - Movement is short and physical: a mask lands in 180ms, a card turns in 420ms, cards reveal 120ms apart.
+- In the lobby, seated masks fidget, each in character (`pages/Host/lobby.css`). A disconnected player's mask fades and holds still. A new mask needs its own fidget.
 - A selected card or choice gets a brass ring. A brass burst is for one winner, never a tie.
 
 ### Shared pieces
@@ -378,7 +379,7 @@ Mask colours are in the artwork, not the theme. Don't use them for anything else
 
 ### Code
 
-- Tailwind v4 utilities. The theme is in `main.css`; there is no `tailwind.config`. Keyframes go in `main.css` for the shell, or a `.css` file in the game's folder.
+- Tailwind v4 utilities. The theme is in `main.css`; there is no `tailwind.config`. Keyframes go in a `.css` file beside the component that uses them.
 - Use `cn()` for conditional classes, and `cva` for a component's variants.
 - **Never build class names from strings** (`bg-${name}`): Tailwind can't find them.
 - Inline `style` is only for computed values.

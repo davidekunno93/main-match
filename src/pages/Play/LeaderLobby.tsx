@@ -13,7 +13,7 @@ const LeaderLobby = ({ room, onStartChoosing, onHandOver, onLeave }: LeaderLobby
     <div className="flex flex-1 flex-col gap-4.5">
         <h1 className="font-display text-5xl leading-none font-bold">Is everyone in?</h1>
         <p className="text-xl leading-snug">
-            You are the main player, so you pick the games. Anyone late can still join after this.
+            As the main player, you choose the games. Latecomers can still join afterwards.
         </p>
         <p className="text-[1.375rem] leading-snug text-host">
             {room.players.length} of {MAX_ROOM_PLAYERS} seated.

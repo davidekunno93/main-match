@@ -10,6 +10,7 @@ import type { Room } from '@/room/types';
 import { cn } from '@/utils/cn';
 import CloseRoomButton from './CloseRoomButton';
 import RemovePlayerButton from './RemovePlayerButton';
+import './lobby.css';
 
 type LobbyProps = {
     room: Room;
@@ -94,10 +95,13 @@ const Lobby = ({ room, onRemovePlayer, onCloseRoom }: LobbyProps) => {
                 <ul className="grid w-[110rem] grid-cols-8 content-start gap-2">
                     {players.map((player) => (
                         <li key={player.id} className="relative flex flex-col items-center gap-2">
-                            <PlayerMask
-                                maskId={player.maskId}
-                                className={cn('seat-land size-50', !player.isConnected && 'opacity-45')}
-                            />
+                            {/* Two layers, so landing and fidgeting don't fight over the same transform. */}
+                            <div
+                                data-mask={player.maskId}
+                                className={cn(player.isConnected ? 'mask-fidget' : 'opacity-45')}
+                            >
+                                <PlayerMask maskId={player.maskId} className="seat-land size-50" />
+                            </div>
                             <span className="text-[2.5rem] leading-[1.1] font-bold">{player.name}</span>
                             {!player.isConnected && <span className="text-[1.75rem] leading-none">Away</span>}
                             {player.isConnected && player.id === leaderId && (

@@ -65,18 +65,3 @@
         outline-offset: 3px;
     }
 }
-
-/* A mask landing in its seat. */
-.seat-land {
-    animation: seat-land 0.18s cubic-bezier(0.5, 0, 1, 1);
-}
-@keyframes seat-land {
-    from {
-        transform: translateY(-4.375rem);
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .seat-land {
-        animation: none;
-    }
-}

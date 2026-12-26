@@ -1,0 +1,212 @@
+/* A mask landing in its seat. */
+.seat-land {
+    animation: seat-land 0.18s cubic-bezier(0.5, 0, 1, 1);
+}
+@keyframes seat-land {
+    from {
+        transform: translateY(-4.375rem);
+    }
+}
+
+/*
+ * Seated masks fidget, each in character. The lengths differ and the delays are negative,
+ * so the masks never move in step and none waits for its first move.
+ */
+.mask-fidget {
+    transform-origin: 50% 88%;
+    animation: 7s ease-in-out infinite;
+}
+.mask-fidget[data-mask='owl'] {
+    animation-name: fidget-owl;
+    animation-duration: 7.3s;
+}
+.mask-fidget[data-mask='cat'] {
+    animation-name: fidget-cat;
+    animation-duration: 6.1s;
+    animation-delay: -2.4s;
+}
+.mask-fidget[data-mask='stag'] {
+    animation-name: fidget-stag;
+    animation-duration: 8.7s;
+    animation-delay: -5s;
+}
+.mask-fidget[data-mask='moth'] {
+    animation-name: fidget-moth;
+    animation-duration: 4.3s;
+    animation-delay: -1.1s;
+}
+.mask-fidget[data-mask='fox'] {
+    animation-name: fidget-fox;
+    animation-duration: 6.7s;
+    animation-delay: -3.9s;
+}
+.mask-fidget[data-mask='hare'] {
+    animation-name: fidget-hare;
+    animation-duration: 5.3s;
+    animation-delay: -2s;
+}
+.mask-fidget[data-mask='crow'] {
+    animation-name: fidget-crow;
+    animation-duration: 5.9s;
+    animation-delay: -4.2s;
+}
+.mask-fidget[data-mask='ram'] {
+    animation-name: fidget-ram;
+    animation-duration: 7.9s;
+    animation-delay: -0.8s;
+}
+
+/* Tilts its head one way, then the other. */
+@keyframes fidget-owl {
+    0%,
+    52%,
+    100% {
+        transform: none;
+    }
+    58%,
+    72% {
+        transform: rotate(-17deg);
+    }
+    78%,
+    90% {
+        transform: rotate(12deg);
+    }
+}
+/* Slinks from side to side. */
+@keyframes fidget-cat {
+    0%,
+    40%,
+    100% {
+        transform: none;
+    }
+    50%,
+    68% {
+        transform: translateX(-0.8125rem) rotate(-6deg);
+    }
+    76%,
+    88% {
+        transform: translateX(0.5625rem) rotate(4deg);
+    }
+}
+/* Lowers and swings its antlers. */
+@keyframes fidget-stag {
+    0%,
+    50%,
+    100% {
+        transform: none;
+    }
+    60% {
+        transform: translateY(0.75rem) rotate(7deg);
+    }
+    70% {
+        transform: translateY(0.75rem) rotate(-7deg);
+    }
+    80% {
+        transform: translateY(-0.3125rem);
+    }
+}
+/* Flutters. */
+@keyframes fidget-moth {
+    0%,
+    46%,
+    100% {
+        transform: none;
+    }
+    52%,
+    64%,
+    76% {
+        transform: translateY(-0.5rem) scaleX(0.8);
+    }
+    58%,
+    70%,
+    82% {
+        transform: translateY(-0.75rem) scaleX(1.04);
+    }
+}
+/* Leans over to look at its neighbour. */
+@keyframes fidget-fox {
+    0%,
+    44%,
+    100% {
+        transform: none;
+    }
+    52%,
+    74% {
+        transform: translateX(0.75rem) rotate(9deg);
+    }
+    80% {
+        transform: translateX(-0.1875rem) rotate(-3deg);
+    }
+}
+/* Hops twice. */
+@keyframes fidget-hare {
+    0%,
+    60%,
+    72%,
+    84%,
+    100% {
+        transform: none;
+    }
+    57%,
+    69% {
+        transform: scaleY(0.95);
+    }
+    65% {
+        transform: translateY(-0.9375rem);
+    }
+    78% {
+        transform: translateY(-0.5625rem);
+    }
+}
+/* Looks about, then pecks twice. */
+@keyframes fidget-crow {
+    0%,
+    54%,
+    100% {
+        transform: none;
+    }
+    58%,
+    64% {
+        transform: rotate(14deg);
+    }
+    68%,
+    76% {
+        transform: rotate(-12deg);
+    }
+    80% {
+        transform: translateY(0.5625rem);
+    }
+    84% {
+        transform: none;
+    }
+    88% {
+        transform: translateY(0.5625rem);
+    }
+}
+/* Rears back and butts. */
+@keyframes fidget-ram {
+    0%,
+    56%,
+    100% {
+        transform: none;
+    }
+    66% {
+        transform: translateY(-0.5625rem) scale(0.96);
+    }
+    72% {
+        transform: translateY(0.6875rem) scale(1.06);
+    }
+    80% {
+        transform: rotate(3deg);
+    }
+    86% {
+        transform: rotate(-2deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .seat-land,
+    .mask-fidget {
+        animation: none;
+    }
+}
