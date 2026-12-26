@@ -1,29 +1,32 @@
-import PlayerMask from '@/components/PlayerMask';
-import TokenCount from '@/components/TokenCount';
 import type { Player } from '@/room/types';
 import { useStepsSince } from '@/utils/useStepsSince';
-import { formatPoints } from '../format';
-import { CONFIG, getTotal, type PublicSeat } from '../logic';
+import { formatPoints } from '@/utils/points';
+import { TALLY_HOLD_MS, TALLY_STEP_MS } from '@/utils/tokenTally';
+import PlayerMask from './PlayerMask';
+import TokenCount from './TokenCount';
 
 const ROW_REM = 6.75;
 
-type TallyProps = {
+type TokenTallyProps = {
     players: Player[];
-    seats: Record<string, PublicSeat>;
+    /** Points here are without the tokens. */
+    seats: Record<string, { points: number; tokens: number }>;
+    tokenValue: number;
+    /** The stage must last getTallyMs. */
     endsAt: number;
 };
 
 /** Turns everyone's tokens into points, one at a time, and moves players up as they overtake. */
-const Tally = ({ players, seats, endsAt }: TallyProps) => {
+const TokenTally = ({ players, seats, tokenValue, endsAt }: TokenTallyProps) => {
     const mostTokens = Math.max(...Object.values(seats).map((seat) => seat.tokens));
-    const startAt = endsAt - CONFIG.TALLY_HOLD_MS - mostTokens * CONFIG.TALLY_STEP_MS;
-    const counted = useStepsSince(startAt, CONFIG.TALLY_STEP_MS, mostTokens);
+    const startAt = endsAt - TALLY_HOLD_MS - mostTokens * TALLY_STEP_MS;
+    const counted = useStepsSince(startAt, TALLY_STEP_MS, mostTokens);
 
     const rows = players.flatMap((player) => {
         const seat = seats[player.id];
         if (!seat) return [];
         const added = Math.min(counted, seat.tokens);
-        return [{ player, points: getTotal({ points: seat.points, tokens: added }), left: seat.tokens - added }];
+        return [{ player, points: seat.points + added * tokenValue, left: seat.tokens - added }];
     });
     const order = [...rows].sort((a, b) => b.points - a.points);
 
@@ -54,4 +57,4 @@ const Tally = ({ players, seats, endsAt }: TallyProps) => {
     );
 };
 
-export default Tally;
+export default TokenTally;

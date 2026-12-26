@@ -11,7 +11,7 @@ npm run dev
 
 1. Open the app. It opens a room and shows the lobby.
 2. Click the QR code to open a player in a new tab. Repeat for each player.
-3. In the first player's tab, press "Everyone's in", then choose a game and start it. Remove One and Same or Different can be played so far, and both need at least two players.
+3. In the first player's tab, press "Everyone's in", then choose a game and start it. Remove One, Same or Different and Flags Around the World can be played so far, and all need at least two players.
 
 Without Firebase, only tabs of the same browser can join. To play with real phones, set it up once:
 

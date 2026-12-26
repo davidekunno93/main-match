@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import VictoryToken from '@/components/VictoryToken';
 import type { Player } from '@/room/types';
+import { formatPointsLabel } from '@/utils/points';
 import { useStepsSince } from '@/utils/useStepsSince';
-import { formatPointsLabel } from '../format';
 import { getRevealBeats, getTokensWon, type RoundResult } from '../logic';
 
 type PhoneVerdictProps = {

@@ -7,8 +7,8 @@ What is built, what is agreed and what comes next. How to build it is in [FRONTE
 - **The whole flow:** join lobby, game selection, setup, play, results, and back to game selection
 - **The design system:** colours, textures, type, the 8 masks and the game cards, from the Claude Design project
 - **The main player's phone:** choosing games, settings, starting, ending, replaying, and "Change main player"
-- **Remove One** and **Same or Different** (rules below)
-- **How to play**, a longer rules story on the TV that the main player starts and controls from their phone. Both games have one
+- **Remove One**, **Same or Different** and **Flags Around the World** (rules below)
+- **How to play**, a longer rules story on the TV that the main player starts and controls from their phone. Every game has one
 - Games disabled when too many or too few players have joined
 - Firebase and single-browser transports, with security rules
 - Reconnecting, including on a different phone
@@ -53,6 +53,23 @@ What is built, what is agreed and what comes next. How to build it is in [FRONTE
 - A board always has 2 to 6 triplets. Nobody is told how many, or how many are left.
 - The reveal lasts 10 seconds and can't be skipped.
 - "Color letters" marks shapes R, Y or B, for players who find the colors hard to tell apart.
+- The rules file asks for a rematch vote. The main player's "Play again" does that job instead, as in every game.
+
+## Flags Around the World
+
+1. Ten flags play on the TV, one second each, three times in the same order. Phones only say to look up.
+2. After a blank 5 seconds, a grid of 25 flags appears on the TV and every phone. Five of them were in the ten.
+3. Everyone secretly picks five on their phone and locks in, which is final. The round ends when all are in, or after 60 seconds. Whatever is picked by then counts.
+4. Each right flag scores 1 point. A wrong one costs nothing.
+5. The best score of the round wins a victory token. Whoever locked in first breaks a tie. If the tied players all ran out of time, each gets one. Nobody does if nobody scored. The only player to find all five makes a clean sweep and wins two.
+6. The TV names the five flags and who found each, then the wrong flag that caught the most players.
+7. A match is 1 to 6 rounds, 3 by default. The TV then adds each token to the points, worth 1 each. A tie for first is settled by one tiebreaker round between those players, which adds no points.
+
+- The pool is 195 countries, from the `flag-icons` package. A flag from an earlier round can return as a decoy, but never as an answer.
+- Up to ten decoys look like flags that were shown. Three pairs that can't be told apart, such as Chad and Romania, never share a round.
+- Settings: rounds, how many times the flags play (fewer is harder), and look-alike flags on or off.
+- Country names stay hidden until the reveal, from screen readers too.
+- The TV waits up to 15 seconds for the flag pictures to load before the first round.
 - The rules file asks for a rematch vote. The main player's "Play again" does that job instead, as in every game.
 
 ## Assumptions to confirm

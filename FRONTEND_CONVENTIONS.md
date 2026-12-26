@@ -135,7 +135,7 @@ Never write `if (game.id === '...')` in the shell. Add a field to the contract i
 
 ## 4. Adding a game
 
-Use `games/remove-one/` as the example of a game with turns, secrets and players who drop out. `games/same-or-different/` is a real-time race, where everyone acts at once.
+Use `games/remove-one/` as the example of a game with turns, secrets and players who drop out. `games/same-or-different/` is a real-time race, where everyone acts at once. `games/flags-around-the-world/` shows something on the TV that phones must not get: its `HostView` reads it from the full state, and `getPublicState` leaves it out.
 
 ```
 games/<game-id>/
@@ -391,9 +391,10 @@ Mask colours are in the artwork, not the theme. Don't use them for anything else
 
 ### Shared pieces
 
-`Button`, `PlayerMask`, `PlayerSeat`, `MainPlayerTag`, `Clock`, `PlayingCard`, `VictoryToken`, `TokenCount`, `NextRoundTimer`, `Keyhole` and `Triangle` are in `components/`. The design also has number tiles and chips. Build each when the first game needs it.
+`Button`, `PlayerMask`, `PlayerSeat`, `MainPlayerTag`, `Clock`, `PlayingCard`, `VictoryToken`, `TokenCount`, `NextRoundTimer`, `ScoreStrip`, `TokenTally`, `TallySummary`, `Keyhole` and `Triangle` are in `components/`. The design also has number tiles and chips. Build each when the first game needs it.
 
 - **Victory tokens:** `VictoryToken` turns over to show the winner's mask, for 80px and up. `TokenCount` is the small row for scores. A game that awards them returns them from `getTokens`, and the results screens show them. If they are worth points, `getScores` must include those. They are not chips, which can be bet away.
+- **Scores:** `ScoreStrip` is the row of players along the bottom of the TV. When tokens are added up at the end, `TokenTally` shows it on the TV and `TallySummary` on phones. `getTallyMs` in `utils/tokenTally.ts` says how long that stage lasts. `utils/points.ts` writes points with a real minus sign.
 - **Ties:** players level on points share the place, unless the game returns `getTiebreaks`. The results screen then says what decided it.
 - **Cards:** `PlayingCard` turns over by itself when `isFaceDown` changes. Pass `null` as its value while the number is secret.
 - **Buttons:** one primary per screen, at the thumb. `secondary` for the alternative, `danger` for what can't be undone. A disabled button says what is missing ("Pick a mask").

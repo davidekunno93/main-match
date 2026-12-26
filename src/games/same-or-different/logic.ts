@@ -1,3 +1,4 @@
+import { getTallyMs } from '@/utils/tokenTally';
 import type { SettingsSchema, SettingsValues } from '../settings';
 import type { GameActionContext, GameContext, Tiebreak } from '../types';
 import { createBoard, findAllTriplets, isSameTriplet, isTriplet, type Tile, type Triplet } from './tiles';
@@ -14,10 +15,6 @@ export const CONFIG = {
     TOKEN_POINT_VALUE: 1,
     MIN_TRIPLETS: 2,
     MAX_TRIPLETS: 6,
-    /** After the last round the TV adds tokens to points, one at a time. */
-    TALLY_LEAD_MS: 1500,
-    TALLY_STEP_MS: 500,
-    TALLY_HOLD_MS: 2500,
 } as const;
 
 export const settings = {
@@ -182,8 +179,7 @@ const endRound = (state: SameOrDifferentState, rounds: number, now: number): Sam
     if (state.round >= rounds) {
         const mostTokens = Math.max(...Object.values(state.seats).map((seat) => seat.tokens));
         if (mostTokens === 0) return { ...state, isOver: true };
-        const tallyMs = CONFIG.TALLY_LEAD_MS + mostTokens * CONFIG.TALLY_STEP_MS + CONFIG.TALLY_HOLD_MS;
-        return { ...state, stage: 'tally', endsAt: now + tallyMs };
+        return { ...state, stage: 'tally', endsAt: now + getTallyMs(mostTokens) };
     }
     return {
         ...state,

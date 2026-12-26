@@ -46,7 +46,7 @@ const LeaderSelect = ({ room, onMove, onPick, onHandOver }: LeaderSelectProps) =
                             className={cn(
                                 'text-center font-display font-bold',
                                 isLongName(entry.name)
-                                    ? 'max-w-[5.5em] text-[min(2.125rem,22cqw)] leading-[0.92] text-balance'
+                                    ? 'max-w-[6em] text-[min(2.125rem,17cqw)] leading-[0.92] text-balance'
                                     : 'text-[min(2.5rem,19cqw)] leading-none whitespace-nowrap',
                             )}
                         >

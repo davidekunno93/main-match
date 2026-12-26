@@ -1,12 +1,12 @@
+import TallySummary from '@/components/TallySummary';
 import TokenCount from '@/components/TokenCount';
+import { formatPointsLabel } from '@/utils/points';
 import type { ControllerViewProps } from '../types';
 import Hunt from './components/Hunt';
 import PhoneVerdict from './components/PhoneVerdict';
-import { formatPoints, formatPointsLabel } from './format';
 import {
     CONFIG,
     getTokensWon,
-    getTotal,
     type SameOrDifferentAction,
     type SameOrDifferentPrivate,
     type SameOrDifferentPublic,
@@ -35,22 +35,7 @@ const SameOrDifferentController = ({
 
     const renderStage = () => {
         if (stage === 'tally') {
-            return (
-                <div className="my-auto flex flex-col items-center gap-6 pb-4 text-center">
-                    <h1 className="font-display text-5xl leading-none font-bold text-balance">Adding up the tokens</h1>
-                    <dl className="grid w-60 grid-cols-[1fr_auto] gap-y-2 text-[1.375rem] font-semibold">
-                        <dt className="text-left">Points</dt>
-                        <dd className="text-right">{formatPoints(seat.points)}</dd>
-                        <dt className="text-left">Victory tokens</dt>
-                        <dd className="text-right">+{seat.tokens * CONFIG.TOKEN_POINT_VALUE}</dd>
-                        <dt className="border-t-2 border-slab pt-2 text-left">Total</dt>
-                        <dd className="border-t-2 border-slab pt-2 text-right text-brass">
-                            {formatPoints(getTotal(seat))}
-                        </dd>
-                    </dl>
-                    <p className="text-xl leading-snug text-host">Watch the main screen.</p>
-                </div>
-            );
+            return <TallySummary points={seat.points} tokenPoints={seat.tokens * CONFIG.TOKEN_POINT_VALUE} />;
         }
         if (result) return <PhoneVerdict key={round} result={result} roundPoints={seat.roundPoints} me={me} />;
         if (!board) {

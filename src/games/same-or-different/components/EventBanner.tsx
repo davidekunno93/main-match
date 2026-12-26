@@ -1,6 +1,6 @@
 import PlayerMask from '@/components/PlayerMask';
 import type { Player } from '@/room/types';
-import { formatChange } from '../format';
+import { formatChange } from '@/utils/points';
 import { CONFIG, type LastEvent } from '../logic';
 import { explainMistake, formatTriplet, type Tile } from '../tiles';
 

@@ -1,6 +1,6 @@
 import VictoryToken from '@/components/VictoryToken';
 import type { Player } from '@/room/types';
-import { formatPointsLabel } from '../format';
+import { formatPointsLabel } from '@/utils/points';
 import { CONFIG, getTokensWon, type RoundResult } from '../logic';
 
 export type RevealBeat = 'reason' | 'missed' | 'token';

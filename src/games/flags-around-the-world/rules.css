@@ -1,0 +1,53 @@
+/* The still frame, shown with reduced motion, is the grid with the right flags ringed. */
+.flags-around-the-world-rules-flash {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Hard cuts, like the real thing. */
+    .flags-around-the-world-rules-flash {
+        animation: flags-around-the-world-rules-flash 8s step-end infinite;
+    }
+    .flags-around-the-world-rules-flash:nth-child(2) {
+        animation-delay: 0.8s;
+    }
+    .flags-around-the-world-rules-flash:nth-child(3) {
+        animation-delay: 1.6s;
+    }
+    .flags-around-the-world-rules-flash:nth-child(4) {
+        animation-delay: 2.4s;
+    }
+    .flags-around-the-world-rules-grid {
+        animation: flags-around-the-world-rules-grid 8s step-end infinite;
+    }
+    .flags-around-the-world-rules-ring {
+        animation: flags-around-the-world-rules-ring 8s linear infinite;
+    }
+}
+
+@keyframes flags-around-the-world-rules-flash {
+    0% {
+        opacity: 1;
+    }
+    10% {
+        opacity: 0;
+    }
+}
+@keyframes flags-around-the-world-rules-grid {
+    0% {
+        opacity: 0;
+    }
+    45% {
+        opacity: 1;
+    }
+}
+@keyframes flags-around-the-world-rules-ring {
+    0%,
+    62% {
+        opacity: 0;
+    }
+    65%,
+    100% {
+        opacity: 1;
+    }
+}

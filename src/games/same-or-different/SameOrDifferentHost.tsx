@@ -1,19 +1,21 @@
 import { useEffect } from 'react';
 import Clock from '@/components/Clock';
 import NextRoundTimer from '@/components/NextRoundTimer';
+import ScoreStrip from '@/components/ScoreStrip';
+import TokenTally from '@/components/TokenTally';
 import { useSecondsLeft } from '@/utils/useSecondsLeft';
 import { useStepsSince } from '@/utils/useStepsSince';
 import type { HostViewProps } from '../types';
 import EventBanner from './components/EventBanner';
 import HostBoard from './components/HostBoard';
 import RoundVerdict, { type RevealBeat } from './components/RoundVerdict';
-import ScoreStrip from './components/ScoreStrip';
-import Tally from './components/Tally';
 import TripletList from './components/TripletList';
 import {
     CONFIG,
     getPublicState,
     getRevealBeats,
+    getTokensWon,
+    getTotal,
     type SameOrDifferentAction,
     type SameOrDifferentSettings,
     type SameOrDifferentState,
@@ -72,7 +74,19 @@ const SameOrDifferentHost = ({
     );
     const isTokenAwarded = useStepsSince(revealedAt === null ? null : revealedAt + tokenAt) > 0;
 
-    if (stage === 'tally') return <Tally players={players} seats={seats} endsAt={endsAt} />;
+    if (stage === 'tally') {
+        return <TokenTally players={players} seats={seats} tokenValue={CONFIG.TOKEN_POINT_VALUE} endsAt={endsAt} />;
+    }
+
+    const scoreRows = players.flatMap((player) => {
+        const seat = seats[player.id];
+        if (!seat) return [];
+        const isWinner = result?.tokenWinnerId === player.id;
+        // The new token must not show before it is given out.
+        const tokens = seat.tokens - (isWinner && !isTokenAwarded ? getTokensWon(result) : 0);
+        const total = getTotal({ points: seat.points, tokens });
+        return [{ player, points: seat.points, tokens, total, isWinner: isWinner && isTokenAwarded }];
+    });
 
     const getBeat = (): RevealBeat => {
         if (isTokenAwarded) return 'token';
@@ -161,7 +175,7 @@ const SameOrDifferentHost = ({
                     )}
                 </div>
             </div>
-            <ScoreStrip view={view} players={players} isTokenAwarded={isTokenAwarded} />
+            <ScoreStrip rows={scoreRows} />
         </div>
     );
 };
